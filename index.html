@@ -2,787 +2,703 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Ultra 69K" />
-<meta name="theme-color" content="#0b0f17" />
-<title>Ultra 69K · Plan Diario</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Plan Trail Ultra 69km — App</title>
 <style>
   :root {
-    --bg: #0b0f17;
-    --surface: #141b29;
-    --surface-2: #1c2538;
-    --border: rgba(255, 255, 255, 0.08);
-    --text: #f3f6fc;
-    --muted: #8b98b0;
-    --accent: #f97316;
-    --accent-soft: rgba(249, 115, 22, 0.16);
-    --green: #10b981;
-    --green-soft: rgba(16, 185, 129, 0.16);
-    --blue: #38bdf8;
-    --blue-soft: rgba(56, 189, 248, 0.15);
-    --safe-top: env(safe-area-inset-top, 20px);
-    --safe-bottom: env(safe-area-inset-bottom, 20px);
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-2: #243449;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --amber: #f59e0b;
+    --danger: #ef4444;
   }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    min-height: 100dvh;
-    width: 100%;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.4;
+    padding-bottom: 110px;
+    overflow-anchor: auto;
   }
-
-  /* Safe-area aware top bar */
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(11, 15, 23, 0.88);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding-top: calc(max(14px, var(--safe-top)) + 4px);
-    padding-bottom: 12px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding: 12px 16px 8px;
   }
-
-  .header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
   }
-
-  .app-title-group {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .app-kicker {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .app-title {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .today-btn {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .today-btn:active {
-    transform: scale(0.96);
-    background: var(--accent);
-    color: #fff;
-  }
-
-  /* Day selector pills */
-  .day-strip {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-top: 10px;
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand span { font-size: 11px; color: var(--accent); font-weight: 600; background: rgba(56,189,248,0.12); padding: 3px 8px; border-radius: 999px; }
+  nav.tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
     scrollbar-width: none;
   }
-  .day-strip::-webkit-scrollbar { display: none; }
-
-  .day-pill {
-    flex: 1 0 auto;
-    min-width: 44px;
-    text-align: center;
-    padding: 7px 10px;
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    padding: 7px 12px;
     border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .day-pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-
-  /* Main scrollable viewport */
-  .main-content {
-    padding: 16px 16px calc(88px + var(--safe-bottom)) 16px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .hero-card {
-    background: linear-gradient(145deg, var(--surface-2), var(--surface));
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .hero-badge.blue {
-    background: var(--blue-soft);
-    color: var(--blue);
-  }
-
-  .hero-badge.green {
-    background: var(--green-soft);
-    color: var(--green);
-  }
-
-  .hero-heading {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.35;
-    margin-bottom: 6px;
-  }
-
-  .hero-sub {
     font-size: 13px;
-    color: var(--muted);
-    line-height: 1.45;
-  }
-
-  /* Gym blocks & exercises */
-  .block-header {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--blue);
-    margin: 16px 0 8px 2px;
-  }
-
-  .item-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px 14px;
-    margin-bottom: 9px;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .item-card.done {
-    opacity: 0.55;
-  }
-
-  .item-card.done .item-title {
-    text-decoration: line-through;
-  }
-
-  .check-circle {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    border-radius: 50%;
-    border: 2px solid var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    font-size: 13px;
-    font-weight: 800;
-    color: transparent;
-  }
-
-  .item-card.done .check-circle {
-    background: var(--green);
-    border-color: var(--green);
-    color: #062117;
-  }
-
-  .item-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .item-title {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.35;
-    margin-bottom: 4px;
-  }
-
-  .item-meta {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 7px;
-  }
-
-  .mini-tag {
-    font-size: 11px;
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    color: #cbd5e1;
-  }
-
-  /* Week navigator for Cardio */
-  .week-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 10px;
-    margin-bottom: 12px;
-  }
-
-  .nav-arrow {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
-    font-weight: 700;
     cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
   }
-
-  .week-label {
-    text-align: center;
+  .tab-btn.active {
+    background: var(--accent);
+    color: #082f49;
+    border-color: var(--accent);
   }
-
-  .week-label strong {
-    display: block;
-    font-size: 14px;
+  main { max-width: 760px; margin: 0 auto; padding: 14px 14px 40px; }
+  .sub-nav {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 2px;
+    scrollbar-width: none;
   }
-
-  .week-label span {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  /* Segmented control for Shopping */
-  .segment-control {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: var(--surface);
-    padding: 5px;
-    border-radius: 12px;
+  .sub-nav::-webkit-scrollbar { display: none; }
+  .pill-btn {
+    flex: 0 0 auto;
     border: 1px solid var(--border);
-    margin-bottom: 14px;
-  }
-
-  .segment-btn {
-    padding: 10px 8px;
-    border-radius: 9px;
-    border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .segment-btn.active {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .shop-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
     font-size: 12px;
-    color: var(--muted);
-  }
-
-  .reset-link {
-    background: none;
-    border: none;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Macros grid for Menu */
-  .macro-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .macro-box {
-    background: rgba(11, 15, 23, 0.55);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 6px;
-    text-align: center;
-  }
-
-  .macro-val {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text);
-  }
-
-  .macro-lbl {
-    font-size: 10px;
     font-weight: 600;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-top: 2px;
+    cursor: pointer;
   }
-
-  .meal-card {
-    background: var(--surface);
+  .pill-btn.active {
+    background: var(--card-2);
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .section-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .section-banner h2 { margin: 0 0 2px; font-size: 15px; }
+  .section-banner p { margin: 0; font-size: 12px; color: var(--muted); }
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: rgba(239,68,68,0.12);
+    color: #fca5a5;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ex-card {
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 10px;
+    transition: border-color .15s, background .15s;
   }
-
-  .meal-time {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--green);
-    margin-bottom: 5px;
+  .ex-card.completed {
+    border-color: var(--green);
+    background: linear-gradient(180deg, var(--green-bg), var(--card));
   }
-
-  .meal-text {
-    font-size: 14px;
-    line-height: 1.48;
+  .ex-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .ex-bloque { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .ex-name { margin: 2px 0; font-size: 15px; font-weight: 700; }
+  .ex-details { font-size: 12.5px; color: var(--muted); }
+  .ex-progress {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    background: rgba(148,163,184,0.12); padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+  }
+  .ex-card.completed .ex-progress { color: var(--green); background: rgba(34,197,94,0.18); }
+  .sets-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center;
+  }
+  .set-btn {
+    min-width: 56px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
     color: var(--text);
-  }
-
-  /* Bottom tab bar */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 60;
-    background: rgba(20, 27, 41, 0.94);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding-top: 8px;
-    padding-bottom: calc(max(8px, var(--safe-bottom)));
-  }
-
-  .tab-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 13px; font-weight: 700;
     cursor: pointer;
-    padding: 2px 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    transition: transform .08s, background .15s, border-color .15s;
   }
-
-  .tab-btn svg {
-    width: 22px;
-    height: 22px;
-    stroke-width: 2;
+  .set-btn:active { transform: scale(0.95); }
+  .set-btn.done {
+    background: var(--green);
+    color: #052e16;
+    border-color: var(--green);
+    text-decoration: line-through;
   }
-
-  .tab-btn.active {
-    color: var(--accent);
+  .rest-chip {
+    margin-left: auto;
+    font-size: 11.5px; color: var(--amber);
+    background: rgba(245,158,11,0.12);
+    padding: 4px 8px; border-radius: 8px; font-weight: 600;
   }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 8px;
+    cursor: pointer; width: 100%; text-align: left; color: inherit;
+    font-family: inherit;
+  }
+  .check-item.done {
+    border-color: var(--green);
+    background: var(--green-bg);
+    opacity: 0.78;
+  }
+  .check-item.done .item-title { text-decoration: line-through; color: var(--muted); }
+  .cb-box {
+    flex: 0 0 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; margin-top: 2px;
+  }
+  .check-item.done .cb-box { background: var(--green); border-color: var(--green); color: #052e16; }
+  .item-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .item-sub { font-size: 12px; color: var(--muted); white-space: pre-line; }
+  .sec-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; margin: 14px 0 8px; }
+  .meal-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+  }
+  .meal-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .meal-text { font-size: 13.5px; white-space: pre-line; }
+  .macro-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .macro-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
+  }
+  .macro-val { font-size: 15px; font-weight: 800; color: var(--text); }
+  .macro-lbl { font-size: 11px; color: var(--muted); }
+  /* Batch Cooking */
+  .step-badge {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    color: #082f49; background: var(--accent);
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+  }
+  .step-time {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    color: var(--amber); background: rgba(245,158,11,0.14);
+    padding: 2px 8px; border-radius: 6px; margin-left: 6px;
+  }
+  .step-dest {
+    margin-top: 6px; font-size: 11.5px; color: #86efac;
+    background: rgba(34,197,94,0.10); padding: 4px 8px; border-radius: 6px; white-space: pre-line;
+  }
+  table.mini-tbl {
+    width: 100%; border-collapse: collapse; font-size: 12.5px;
+    background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+  }
+  table.mini-tbl th, table.mini-tbl td {
+    padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+  }
+  table.mini-tbl th { background: var(--card-2); color: var(--accent); font-size: 11.5px; text-transform: uppercase; }
+  /* Floating Rest Timer Bar */
+  #rest-timer {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%) translateY(140%);
+    width: calc(100% - 24px); max-width: 520px;
+    background: #0b1220;
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    padding: 12px 14px 10px;
+    z-index: 100;
+    transition: transform .22s ease;
+  }
+  #rest-timer.visible { transform: translateX(-50%) translateY(0); }
+  #rest-timer.finished { border-color: var(--green); }
+  .timer-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .timer-info { min-width: 0; }
+  .timer-lbl { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timer-clock { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--accent); }
+  #rest-timer.finished .timer-clock { color: var(--green); }
+  .timer-controls { display: flex; gap: 6px; }
+  .t-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .t-btn.close { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+  .timer-bar-bg {
+    height: 5px; background: var(--card-2); border-radius: 999px; margin-top: 9px; overflow: hidden;
+  }
+  .timer-bar-fill {
+    height: 100%; width: 100%; background: var(--accent); transition: width 0.25s linear;
+  }
+  #rest-timer.finished .timer-bar-fill { background: var(--green); }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<header class="app-header">
-  <div class="header-row">
-    <div class="app-title-group">
-      <span class="app-kicker" id="headerKicker">ULTRA 69KM · PLAN DIARIO</span>
-      <h1 class="app-title" id="headerTitle">Gimnasio de Hoy</h1>
-    </div>
-    <button class="today-btn" id="btnToday" onclick="jumpToToday()">Hoy</button>
+<header>
+  <div class="brand">
+    <h1>Trail Ultra 69 km</h1>
+    <span>Plan v17</span>
   </div>
-  <div class="day-strip" id="dayStrip"></div>
+  <nav class="tabs">
+    <button type="button" class="tab-btn active" data-tab="gym">Gimnasio</button>
+    <button type="button" class="tab-btn" data-tab="menu">Menú</button>
+    <button type="button" class="tab-btn" data-tab="compra">Compra</button>
+    <button type="button" class="tab-btn" data-tab="batch">Batch Cooking</button>
+    <button type="button" class="tab-btn" data-tab="cardio">Cardio</button>
+  </nav>
 </header>
 
-<main class="main-content" id="mainContent"></main>
+<main id="app-main"></main>
 
-<nav class="bottom-nav">
-  <button class="tab-btn active" data-tab="gym" onclick="switchTab('gym')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
-    <span>Gimnasio</span>
-  </button>
-  <button class="tab-btn" data-tab="cardio" onclick="switchTab('cardio')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0M7 21l3-7 3 3v5M6 12l4-3 3 2 4-3"/></svg>
-    <span>Cardio</span>
-  </button>
-  <button class="tab-btn" data-tab="compra" onclick="switchTab('compra')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-    <span>Compra</span>
-  </button>
-  <button class="tab-btn" data-tab="menu" onclick="switchTab('menu')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-    <span>Menú</span>
-  </button>
-</nav>
+<!-- Cronómetro flotante de descanso -->
+<div id="rest-timer" role="region" aria-label="Cronómetro de descanso">
+  <div class="timer-top">
+    <div class="timer-info">
+      <div class="timer-lbl" id="timer-ex-label">Descanso</div>
+      <div class="timer-clock" id="timer-clock">01:30</div>
+    </div>
+    <div class="timer-controls">
+      <button type="button" class="t-btn" id="t-minus">-15s</button>
+      <button type="button" class="t-btn" id="t-plus">+15s</button>
+      <button type="button" class="t-btn" id="t-pause">Pausar</button>
+      <button type="button" class="t-btn close" id="t-close">✕</button>
+    </div>
+  </div>
+  <div class="timer-bar-bg"><div class="timer-bar-fill" id="timer-bar"></div></div>
+</div>
 
 <script>
-const APP_DATA = {"gym":[{"ID_Ejercicio":"GYM-L01","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":1,"Bloque":"1. Multiarticular Principal (SNC)","Ejercicio":"Sentadilla trasera barra libre","Series_Reps_Descanso":"4 x 5-7 reps | RIR 2 | Descanso: 3'00\""},{"ID_Ejercicio":"GYM-L02","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":2,"Bloque":"2. Multiarticular Secundario","Ejercicio":"Peso Muerto Rumano (barra)","Series_Reps_Descanso":"3 x 6-8 reps | RIR 2 | Descanso: 2'30\""},{"ID_Ejercicio":"GYM-L03","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":3,"Bloque":"3. Compuesto Estable / Glúteo","Ejercicio":"Hip Thrust pesado con barra/máq.","Series_Reps_Descanso":"4 x 8-10 reps | RIR 1-2 | Descanso: 2'00\""},{"ID_Ejercicio":"GYM-L04","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":4,"Bloque":"4. Accesorio Hipertrofia","Ejercicio":"Prensa inclinada 45° (pies medios)","Series_Reps_Descanso":"3 x 10-12 reps | RIR 1 | Descanso: 1'45\""},{"ID_Ejercicio":"GYM-L05","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":5,"Bloque":"5. Aislamiento Estiramiento 1","Ejercicio":"Curl femoral sentado (máquina)","Series_Reps_Descanso":"3 x 10-12 reps | RIR 1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-L06","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":6,"Bloque":"6. Aislamiento Estiramiento 2","Ejercicio":"Abducción de cadera en máquina","Series_Reps_Descanso":"3 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-L07","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":7,"Bloque":"7. Gemelo / Remate Metabólico","Ejercicio":"Gemelo de pie en prensa/máquina","Series_Reps_Descanso":"4 x 10-12 reps (pausa 2\" abajo) | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-L08","Dia":"Lunes","Enfoque_Sesion":"PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo","Volumen_Dia":"27 series efectivas (Duración: ~80-85 min)","Orden":8,"Bloque":"8. Core Estabilidad","Ejercicio":"Rueda abdominal o Crunch en polea","Series_Reps_Descanso":"3 x 12-15 reps | RIR 1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-M01","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":1,"Bloque":"1. Multiarticular Principal (SNC)","Ejercicio":"Press banca plano con barra","Series_Reps_Descanso":"4 x 5-7 reps | RIR 2 | Descanso: 2'30\""},{"ID_Ejercicio":"GYM-M02","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":2,"Bloque":"2. Multiarticular Secundario","Ejercicio":"Remo con pecho apoyado (Máquina T)","Series_Reps_Descanso":"4 x 8-10 reps | RIR 1-2 | Descanso: 2'00\""},{"ID_Ejercicio":"GYM-M03","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":3,"Bloque":"3. Compuesto Estable / Glúteo","Ejercicio":"Press inclinado mancuernas (30°)","Series_Reps_Descanso":"3 x 8-10 reps | RIR 1 | Descanso: 1'45\""},{"ID_Ejercicio":"GYM-M04","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":4,"Bloque":"4. Accesorio Hipertrofia","Ejercicio":"Jalón al pecho agarre neutro","Series_Reps_Descanso":"3 x 10-12 reps | RIR 1 | Descanso: 1'30\""},{"ID_Ejercicio":"GYM-M05","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":5,"Bloque":"5. Aislamiento Estiramiento 1","Ejercicio":"Elevaciones laterales en polea baja","Series_Reps_Descanso":"4 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-M06","Dia":"Martes","Enfoque_Sesion":"TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)","Volumen_Dia":"24 series efectivas (Duración: ~58-60 min)","Orden":6,"Bloque":"6. Aislamiento Estiramiento 2","Ejercicio":"Superserie Antagonista (sin fatiga SNC):","Series_Reps_Descanso":"Curl barra Z (3x10-12) + Extensión tríceps polea sobre cabeza (3x10-12)"},{"ID_Ejercicio":"GYM-X01","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":1,"Bloque":"1. Multiarticular Principal (SNC)","Ejercicio":"Sentadilla Búlgara (mancuernas)","Series_Reps_Descanso":"3 x 8-10 reps/pierna | RIR 2 | Descanso: 1'45\" (entre piernas)"},{"ID_Ejercicio":"GYM-X02","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":2,"Bloque":"2. Multiarticular Secundario","Ejercicio":"Prensa unilateral o Step-Up controlado","Series_Reps_Descanso":"3 x 10 reps/pierna | RIR 2 | Descanso: 1'30\""},{"ID_Ejercicio":"GYM-X03","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":3,"Bloque":"3. Compuesto Estable / Glúteo","Ejercicio":"Curl femoral sentado (máquina)","Series_Reps_Descanso":"3 x 10-12 reps | RIR 1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-X04","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":4,"Bloque":"4. Accesorio Hipertrofia","Ejercicio":"Extensión de cuádriceps (bajada 3\")","Series_Reps_Descanso":"3 x 12-15 reps | RIR 1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-X05","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":5,"Bloque":"5. Aislamiento Estiramiento 1","Ejercicio":"Sóleo sentado (elevación talones)","Series_Reps_Descanso":"4 x 15-20 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-X06","Dia":"Miércoles","Enfoque_Sesion":"PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo","Volumen_Dia":"19 series efectivas (Duración: ~50 min)","Orden":6,"Bloque":"6. Aislamiento Estiramiento 2","Ejercicio":"Pallof Press en polea (anti-rotación)","Series_Reps_Descanso":"3 x 12 reps/lado | Descanso: 0'45\""},{"ID_Ejercicio":"GYM-J01","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":1,"Bloque":"1. Multiarticular Principal (SNC)","Ejercicio":"Dominadas lastradas o Jalón pecho","Series_Reps_Descanso":"4 x 6-8 reps | RIR 1-2 | Descanso: 2'15\""},{"ID_Ejercicio":"GYM-J02","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":2,"Bloque":"2. Multiarticular Secundario","Ejercicio":"Remo con pecho apoyado (agarre neutro)","Series_Reps_Descanso":"3 x 8-10 reps | RIR 1 | Descanso: 1'45\""},{"ID_Ejercicio":"GYM-J03","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":3,"Bloque":"3. Compuesto Estable / Glúteo","Ejercicio":"Jalón unilateral en polea alta","Series_Reps_Descanso":"3 x 10-12 reps/brazo | RIR 1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-J04","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":4,"Bloque":"4. Accesorio Hipertrofia","Ejercicio":"Pájaros en máquina (Peck-Deck inv.)","Series_Reps_Descanso":"4 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-J05","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":5,"Bloque":"5. Aislamiento Estiramiento 1","Ejercicio":"Curl bíceps banco inclinado (45°)","Series_Reps_Descanso":"3 x 10-12 reps | RIR 0-1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-J06","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":6,"Bloque":"6. Aislamiento Estiramiento 2","Ejercicio":"Curl predicador (Scott) o Martillo","Series_Reps_Descanso":"3 x 10-12 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-J07","Dia":"Jueves","Enfoque_Sesion":"TORSO PULL — Espalda, Deltoide Post. y Bíceps","Volumen_Dia":"23 series efectivas (Duración: ~55 min)","Orden":7,"Bloque":"7. Gemelo / Remate Metabólico","Ejercicio":"Face Pull en polea alta","Series_Reps_Descanso":"3 x 15 reps | RIR 1 | Descanso: 0'45\""},{"ID_Ejercicio":"GYM-V01","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":1,"Bloque":"1. Multiarticular Principal (SNC)","Ejercicio":"Press inclinado barra / multipower (30°)","Series_Reps_Descanso":"4 x 6-8 reps | RIR 1-2 | Descanso: 2'15\""},{"ID_Ejercicio":"GYM-V02","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":2,"Bloque":"2. Multiarticular Secundario","Ejercicio":"Press militar sentado (mancuernas/máq.)","Series_Reps_Descanso":"3 x 8-10 reps | RIR 1-2 | Descanso: 1'45\""},{"ID_Ejercicio":"GYM-V03","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":3,"Bloque":"3. Compuesto Estable / Glúteo","Ejercicio":"Press plano convergente o Fondos","Series_Reps_Descanso":"3 x 10-12 reps | RIR 1 | Descanso: 1'30\""},{"ID_Ejercicio":"GYM-V04","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":4,"Bloque":"4. Accesorio Hipertrofia","Ejercicio":"Aperturas en polea o Peck-Deck","Series_Reps_Descanso":"3 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-V05","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":5,"Bloque":"5. Aislamiento Estiramiento 1","Ejercicio":"Elevaciones laterales con mancuernas","Series_Reps_Descanso":"4 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-V06","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":6,"Bloque":"6. Aislamiento Estiramiento 2","Ejercicio":"Extensión tríceps polea sobre cabeza","Series_Reps_Descanso":"3 x 10-12 reps | RIR 0-1 | Descanso: 1'15\""},{"ID_Ejercicio":"GYM-V07","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":7,"Bloque":"7. Gemelo / Remate Metabólico","Ejercicio":"Extensión tríceps polea con cuerda","Series_Reps_Descanso":"3 x 12-15 reps | RIR 0-1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-V08","Dia":"Viernes","Enfoque_Sesion":"TORSO PUSH — Pecho, Hombro y Tríceps","Volumen_Dia":"26 series efectivas (Duración: ~58-60 min)","Orden":8,"Bloque":"8. Core Estabilidad","Ejercicio":"Encogimientos abd. en polea alta","Series_Reps_Descanso":"3 x 12-15 reps | RIR 1 | Descanso: 1'00\""},{"ID_Ejercicio":"GYM-S01","Dia":"Sábado","Enfoque_Sesion":"DESCANSO GYM — (Prioridad Trail Largo)","Volumen_Dia":"0 series","Orden":1,"Bloque":"Descanso Gimnasio","Ejercicio":"Descanso de pesas (Prioridad Resistencia)","Series_Reps_Descanso":"0 series"},{"ID_Ejercicio":"GYM-D01","Dia":"Domingo","Enfoque_Sesion":"DESCANSO GYM — (Prioridad Bici / Skimo)","Volumen_Dia":"0 series","Orden":1,"Bloque":"Descanso Gimnasio","Ejercicio":"Descanso de pesas (Prioridad Resistencia)","Series_Reps_Descanso":"0 series"}],"cardio":[{"ID_Cardio":"TR-S01-D1","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 15' movilidad cadera y tobillo + 9.500 pasos."},{"ID_Cardio":"TR-S01-D2","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Martes","Detalle_Sesion":"60' Rodillo o Bici Z2 | 15' prog. suave + 45' Z2 estable a 90 rpm (65-72% FCmáx)."},{"ID_Cardio":"TR-S01-D3","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Miércoles","Detalle_Sesion":"45' Trail Suave Z1-Z2 | Sendero fácil (+150m). Foco en cadencia corta (170+ ppm) tras Pierna B."},{"ID_Cardio":"TR-S01-D4","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Jueves","Detalle_Sesion":"55' Cuestas Cortas Explosivas | 15' cal. + 6 x 2'30\" subida 10% en Z4 (rec. bajada al trote) + 10' suave (+350m)."},{"ID_Cardio":"TR-S01-D5","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Estiramientos suaves + cena rica en HC complejos."},{"ID_Cardio":"TR-S01-D6","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Sábado","Detalle_Sesion":"2h30 Trail Montaña Base | Ritmo conversacional Z2 (+1.000m). Estrenar bastones en subidas >12%. 50 g HC/h."},{"ID_Cardio":"TR-S01-D7","Fase":"F1 - Base","Semana":"Sem 1","Fechas_Semana":"14/12/2026 - 20/12/2026","Enfoque_Semana":"Adaptación Base (Carga 1)","Volumen_Semanal":"6h 45m +1.650 m D+","Dia":"Domingo","Detalle_Sesion":"2h15 Skimo o Bici Z2 | Salida continua aeróbica (+650m skimo o 55 km bici llana). Sin forzar."},{"ID_Cardio":"TR-S02-D1","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Foam roller en gemelos/sóleo + 9.000 pasos."},{"ID_Cardio":"TR-S02-D2","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Martes","Detalle_Sesion":"65' Bici / Rodillo + Cadencia | 15' Z2 + 4 x (4' a 100 rpm + 4' a 80 rpm en Z2-Z3 baja) + 18' Z2."},{"ID_Cardio":"TR-S02-D3","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Miércoles","Detalle_Sesion":"50' Trail Suave Ondulado | Terreno pistero (+200m) en Z1-Z2 baja. Respiración nasal."},{"ID_Cardio":"TR-S02-D4","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Jueves","Detalle_Sesion":"60' Fartlek Montaña (Cambios) | 15' cal. + 35' terreno rompepiernas alternando 4' Z3 alta / 3' Z2 + 10' suave (+400m)."},{"ID_Cardio":"TR-S02-D5","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Hidratación con sales + movilidad torácica."},{"ID_Cardio":"TR-S02-D6","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Sábado","Detalle_Sesion":"2h45 Trail Montaña Base | Ruta circular (+1.150m). Z2 en llano, Z3 baja en subidas largas. 55 g HC/h."},{"ID_Cardio":"TR-S02-D7","Fase":"F1 - Base","Semana":"Sem 2","Fechas_Semana":"21/12/2026 - 27/12/2026","Enfoque_Semana":"Construcción Aeróbica (Carga 2)","Volumen_Semanal":"7h 30m +1.950 m D+","Dia":"Domingo","Detalle_Sesion":"2h30 Skimo o Bici Carretera | Bloque aeróbico continuo Z2 (+800m skimo o 65 km bici con 1 puerto tendido)."},{"ID_Cardio":"TR-S03-D1","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 15' movilidad psoas e isquios + 10.000 pasos."},{"ID_Cardio":"TR-S03-D2","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici / Rodillo Fuerza-Res. | 20' Z2 + 3 x 10' sentado atrancado (70-75 rpm en Z3 baja, rec 3') + 16' Z2."},{"ID_Cardio":"TR-S03-D3","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Miércoles","Detalle_Sesion":"50' Trail Suave Nocturno/Tarde | Sendero conocido (+200m) muy suave (60-70% FCmáx)."},{"ID_Cardio":"TR-S03-D4","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Jueves","Detalle_Sesion":"65' Series Cuesta Larga | 15' cal. + 5 x 4' subida sostenida 8-10% en Z4 (rec. bajada) + 10' suave (+450m)."},{"ID_Cardio":"TR-S03-D5","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Preparar mochila y nutrición del sábado."},{"ID_Cardio":"TR-S03-D6","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Sábado","Detalle_Sesion":"3h05 Trail Montaña + Bastones | Subida larga mantenida (+1.350m). Practicar alternancia trote/caco con bastones. 60 g HC/h."},{"ID_Cardio":"TR-S03-D7","Fase":"F1 - Base","Semana":"Sem 3","Fechas_Semana":"28/12/2026 - 03/01/2027","Enfoque_Semana":"Pico Bloque 1 (Carga 3)","Volumen_Semanal":"8h 25m +2.300 m D+","Dia":"Domingo","Detalle_Sesion":"2h50 Skimo o Bici Fondo | Salida aeróbica constante (+950m skimo o 75 km bici) sobre piernas fatigadas."},{"ID_Cardio":"TR-S04-D1","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso total. | Priorizar 8h de sueño y paseo tranquilo."},{"ID_Cardio":"TR-S04-D2","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Martes","Detalle_Sesion":"45' Rodillo / Bici Soltura | Pedaleo muy ágil (95 rpm) en Z1-Z2 baja sin resistencia."},{"ID_Cardio":"TR-S04-D3","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Miércoles","Detalle_Sesion":"40' Trail Regenerativo | Llano o pista muy fácil (+100m). Terminar con sensación de frescura."},{"ID_Cardio":"TR-S04-D4","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Jueves","Detalle_Sesion":"50' Recordatorio Neuromuscular | 15' cal. + 4 x 2'30\" subida Z3-Z4 (rec. 2'30\") + 15' suave (+250m)."},{"ID_Cardio":"TR-S04-D5","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Carga ligera de carbohidratos en cena."},{"ID_Cardio":"TR-S04-D6","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Sábado","Detalle_Sesion":"2h00 Trail Montaña Controlado | Ritmo cómodo Z2 (+850m). Disfrutar sin mirar pulso."},{"ID_Cardio":"TR-S04-D7","Fase":"F1 - Base","Semana":"Sem 4","Fechas_Semana":"04/01/2027 - 10/01/2027","Enfoque_Semana":"SEMANA DE DESCARGA 1 (-35% Volumen)","Volumen_Semanal":"5h 20m +1.250 m D+","Dia":"Domingo","Detalle_Sesion":"1h45 Bici Suave o Skimo Corto | Salida recreativa en Z1-Z2 (+450m) para oxigenar."},{"ID_Cardio":"TR-S05-D1","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Trabajo de estabilidad de tobillo (equilibrio monopodal 10') + pasos."},{"ID_Cardio":"TR-S05-D2","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Martes","Detalle_Sesion":"70' Bici / Rodillo Z2 Extensivo | Bloque continuo en Z2 (68-75% FCmáx) manteniendo cadencia estable."},{"ID_Cardio":"TR-S05-D3","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Miércoles","Detalle_Sesion":"50' Trail Técnico Fácil | Sendero con piedra/raíz (+220m) en Z2 baja, trabajando agilidad de pisada."},{"ID_Cardio":"TR-S05-D4","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Jueves","Detalle_Sesion":"65' Umbral Ondulado (Tempo) | 15' cal. + 2 x 15' terreno ondulado en Z3 alta-Z4 baja (rec. 4') + 10' suave (+400m)."},{"ID_Cardio":"TR-S05-D5","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | (Comodín: si llueve el sábado, pasar aquí la tirada larga)."},{"ID_Cardio":"TR-S05-D6","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Sábado","Detalle_Sesion":"3h00 Trail Montaña Desnivel | Ruta exigente (+1.300m). Trabajar técnica de bajada relajada (pasos cortos). 60 g HC/h."},{"ID_Cardio":"TR-S05-D7","Fase":"F1 - Base","Semana":"Sem 5","Fechas_Semana":"11/01/2027 - 17/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 1)","Volumen_Semanal":"7h 50m +2.150 m D+","Dia":"Domingo","Detalle_Sesion":"2h45 Skimo o Bici Carretera | Salida de resistencia aeróbica (+900m skimo o 70 km bici con 2 puertos)."},{"ID_Cardio":"TR-S06-D1","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Descarga miofascial en cintilla iliotibial y glúteo medio."},{"ID_Cardio":"TR-S06-D2","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici Tempo Aeróbico | 15' Z2 + 2 x 20' en Z3 baja (80 rpm, rec. 5') + 15' Z2."},{"ID_Cardio":"TR-S06-D3","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Miércoles","Detalle_Sesion":"55' Trail Suave + Rectas | 45' trote Z1-Z2 (+200m) + 5 rectas progresivas de 20\" en llano al final."},{"ID_Cardio":"TR-S06-D4","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Jueves","Detalle_Sesion":"65' Cuestas Pirámide Z4 | 15' cal. + (2' - 3' - 4' - 3' - 2' subida 10% en Z4, rec. bajada) + 10' suave (+480m)."},{"ID_Cardio":"TR-S06-D5","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Revisar zapatillas trail y hidratación."},{"ID_Cardio":"TR-S06-D6","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Sábado","Detalle_Sesion":"3h15 Trail Montaña + Bastones | Tirada larga de Fase 1 (+1.450m). Probar geles/membrillo cada 35 min (65 g HC/h)."},{"ID_Cardio":"TR-S06-D7","Fase":"F1 - Base","Semana":"Sem 6","Fechas_Semana":"18/01/2027 - 24/01/2027","Enfoque_Semana":"Bloque Base 2 (Carga 2)","Volumen_Semanal":"8h 30m +2.450 m D+","Dia":"Domingo","Detalle_Sesion":"3h00 Skimo o Bici Fondo | Bloque back-to-back (+1.050m skimo o 80 km bici) en Z2 firme."},{"ID_Cardio":"TR-S07-D1","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Movilidad completa tren inferior + 9.500 pasos."},{"ID_Cardio":"TR-S07-D2","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Martes","Detalle_Sesion":"75' Rodillo / Bici Cadencia | 15' Z2 + 45' Z2-Z3 baja (88-92 rpm) + 15' Z1 suelta."},{"ID_Cardio":"TR-S07-D3","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Miércoles","Detalle_Sesion":"55' Trail Suave Regenerativo | Sendero cómodo (+220m) en Z1-Z2 baja."},{"ID_Cardio":"TR-S07-D4","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Jueves","Detalle_Sesion":"70' Subida Sostenida + Bajada Ágil | 15' cal. + 3 x 10' subida continua con bastones en Z3-Z4 (bajadas rápidas fluidas) + 10' suave (+520m)."},{"ID_Cardio":"TR-S07-D5","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Preparar transición a Fase Específica."},{"ID_Cardio":"TR-S07-D6","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Sábado","Detalle_Sesion":"3h25 Trail Montaña Exigente | Ruta con subidas largas (+1.550m). Ritmo constante Z2-Z3 baja. 65 g HC/h."},{"ID_Cardio":"TR-S07-D7","Fase":"F1 - Base","Semana":"Sem 7","Fechas_Semana":"25/01/2027 - 31/01/2027","Enfoque_Semana":"Cierre Fase Base (Carga 3)","Volumen_Semanal":"8h 45m +2.600 m D+","Dia":"Domingo","Detalle_Sesion":"3h00 Skimo o Bici + Trail | 2h15 bici Z2 + 30' transición trote suave en llano/sendero (entrenar piernas pesadas)."},{"ID_Cardio":"TR-S08-D1","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 15' movilidad tobillo/cadera + excéntricos suaves gemelo."},{"ID_Cardio":"TR-S08-D2","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Martes","Detalle_Sesion":"70' Bici / Rodillo Fuerza | 15' Z2 + 4 x 8' subida/resistencia (70 rpm en Z3, rec. 3') + 11' Z2."},{"ID_Cardio":"TR-S08-D3","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Miércoles","Detalle_Sesion":"55' Trail Sendero Técnico | Rodaje Z2 baja (+250m) buscando fluidez y mirada lejana en bajada."},{"ID_Cardio":"TR-S08-D4","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Jueves","Detalle_Sesion":"70' Intervalos Umbral Subida | 15' cal. + 3 x 12' subida sostenida 8-12% en Z4 con bastones (rec. 3'30\") + 10' suave (+550m)."},{"ID_Cardio":"TR-S08-D5","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Carga de hidratos en comida y cena."},{"ID_Cardio":"TR-S08-D6","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Sábado","Detalle_Sesion":"3h30 Trail Específico Ultra | Mochila con material obligatorio (+1.700m). Practicar alimentación real (70 g HC/h)."},{"ID_Cardio":"TR-S08-D7","Fase":"F2 - Específica","Semana":"Sem 8","Fechas_Semana":"01/02/2027 - 07/02/2027","Enfoque_Semana":"Inicio Específica Ultra (Carga 1)","Volumen_Semanal":"9h 00m +2.750 m D+","Dia":"Domingo","Detalle_Sesion":"3h15 Back-to-Back Skimo/Bici | (+1.100m skimo o 85 km bici con desnivel) en Z2 constante sin mirar vatios/pulso altos."},{"ID_Cardio":"TR-S09-D1","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Descarga miofascial gemelos, sóleos y fascia plantar."},{"ID_Cardio":"TR-S09-D2","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici Tempo Sostenido | 15' Z2 + 2 x 22' Z3 baja (82 rpm, rec. 5') + 11' Z2."},{"ID_Cardio":"TR-S09-D3","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Miércoles","Detalle_Sesion":"60' Trail Suave + Técnica Bajada | 45' Z1-Z2 (+250m) + 15' bajada técnica controlada enfocada en cadencia rápida."},{"ID_Cardio":"TR-S09-D4","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Jueves","Detalle_Sesion":"75' Rompepiernas Ritmo Ultra | 15' cal. + 2 x 22' circuito ondulado continuo a ritmo objetivo ultra (Z3 alta, rec. 4') + 10' suave (+580m)."},{"ID_Cardio":"TR-S09-D5","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Hidratación + electrolitos (sodio)."},{"ID_Cardio":"TR-S09-D6","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Sábado","Detalle_Sesion":"3h50 Trail Montaña Largo | Terreno similar a carrera (+1.900m). 75 g HC/h + 500 mg sodio/h."},{"ID_Cardio":"TR-S09-D7","Fase":"F2 - Específica","Semana":"Sem 9","Fechas_Semana":"08/02/2027 - 14/02/2027","Enfoque_Semana":"Específica Desnivel (Carga 2)","Volumen_Semanal":"9h 45m +3.050 m D+","Dia":"Domingo","Detalle_Sesion":"3h25 Back-to-Back Mixto | 2h30 bici/skimo Z2 + 45' trail suave inmediato en sendero (+900m acumulados)."},{"ID_Cardio":"TR-S10-D1","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso total. | 8h sueño + paseo relajado 8.000 pasos."},{"ID_Cardio":"TR-S10-D2","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Martes","Detalle_Sesion":"50' Bici / Rodillo Soltura | Cadencia alta (95-100 rpm) en Z1-Z2 baja. Cero fatiga muscular."},{"ID_Cardio":"TR-S10-D3","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Miércoles","Detalle_Sesion":"45' Trail Regenerativo | Pista/sendero muy fácil (+150m) en Z1."},{"ID_Cardio":"TR-S10-D4","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Jueves","Detalle_Sesion":"55' Chispazos Velocidad Subida | 15' cal. + 6 x 2' subida rápida Z4 (rec. 2'30\" bajada andando/trote) + 15' suave (+300m)."},{"ID_Cardio":"TR-S10-D5","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Masaje o pistola de percusión suave."},{"ID_Cardio":"TR-S10-D6","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Sábado","Detalle_Sesion":"2h20 Trail Montaña Controlado | Ritmo alegre pero cómodo (+1.050m). Acabar con sensación de sobra."},{"ID_Cardio":"TR-S10-D7","Fase":"F2 - Específica","Semana":"Sem 10","Fechas_Semana":"15/02/2027 - 21/02/2027","Enfoque_Semana":"SEMANA DE DESCARGA 2 (-35% Volumen)","Volumen_Semanal":"6h 10m +1.650 m D+","Dia":"Domingo","Detalle_Sesion":"2h00 Bici Carretera o Skimo | Salida aeróbica Z1-Z2 (+600m) disfrutando del entorno."},{"ID_Cardio":"TR-S11-D1","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Movilidad articular + core anti-rotación 10'."},{"ID_Cardio":"TR-S11-D2","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici / Rodillo Z2-Z3 | 20' Z2 + 35' Z3 baja continua (85 rpm) + 20' Z2."},{"ID_Cardio":"TR-S11-D3","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Miércoles","Detalle_Sesion":"60' Trail Suave Montaña Media | Rodaje Z2 baja (+300m) con bastones para automatizar gesto."},{"ID_Cardio":"TR-S11-D4","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Jueves","Detalle_Sesion":"75' Doble Subida Larga (Tempo) | 15' cal. + 2 x 18' subida larga (>10% pendiente) en Z3 alta-Z4 baja (rec. bajada) + 10' suave (+650m)."},{"ID_Cardio":"TR-S11-D5","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Preparar estrategia nutricional del finde."},{"ID_Cardio":"TR-S11-D6","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Sábado","Detalle_Sesion":"4h00 Trail Específico Montaña | Barrera de las 4 horas (+2.050m). Probar desayunos, geles, gominolas y comida salada (75-80 g HC/h)."},{"ID_Cardio":"TR-S11-D7","Fase":"F2 - Específica","Semana":"Sem 11","Fechas_Semana":"22/02/2027 - 28/02/2027","Enfoque_Semana":"Bloque Fuerza Ultra (Carga 1)","Volumen_Semanal":"9h 50m +3.150 m D+","Dia":"Domingo","Detalle_Sesion":"3h20 Back-to-Back Skimo/Bici | Salida aeróbica Z2 (+1.100m skimo o 90 km bici) con piernas pre-fatigadas."},{"ID_Cardio":"TR-S12-D1","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Descarga cuádriceps y flexores de cadera."},{"ID_Cardio":"TR-S12-D2","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici Recuperación Activa/Z2 | 75' constantes en Z2 pura (65-72% FCmáx) para oxigenar sin castigar tendones."},{"ID_Cardio":"TR-S12-D3","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Miércoles","Detalle_Sesion":"60' Trail Técnico Nocturno/Tarde | 50' Z2 (+280m) + 10' práctica con frontal (si la ultra tiene tramo nocturno/amanecer)."},{"ID_Cardio":"TR-S12-D4","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Jueves","Detalle_Sesion":"75' Series Mixtas (Subida + Llano) | 15' cal. + 4 x (8' subida Z4 + 2' llano rápido ritmo carrera, rec. 3') + 10' suave (+600m)."},{"ID_Cardio":"TR-S12-D5","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Carga glucógeno + revisión material obligatorio."},{"ID_Cardio":"TR-S12-D6","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Sábado","Detalle_Sesion":"4h15 Trail Simulacro Ultra | Perfil técnico y desnivel exigente (+2.250m). Simular avituallamientos y ritmo de carrera (80 g HC/h)."},{"ID_Cardio":"TR-S12-D7","Fase":"F2 - Específica","Semana":"Sem 12","Fechas_Semana":"01/03/2027 - 07/03/2027","Enfoque_Semana":"Bloque Específico 2 (Carga 2)","Volumen_Semanal":"10h 25m +3.450 m D+","Dia":"Domingo","Detalle_Sesion":"3h40 Back-to-Back Trail + Bici | 1h30 trail suave en ayunas parciales (+500m) + 2h10 bici Z2 tras desayunar."},{"ID_Cardio":"TR-S13-D1","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso total. | Priorizar sueño profundo y movilidad suave."},{"ID_Cardio":"TR-S13-D2","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Martes","Detalle_Sesion":"50' Rodillo / Bici Z1-Z2 | Pedaleo suelto de descarga."},{"ID_Cardio":"TR-S13-D3","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Miércoles","Detalle_Sesion":"45' Trail Fácil Llano/Ondulado | Trote regenerativo (+150m) en Z1-Z2 baja."},{"ID_Cardio":"TR-S13-D4","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Jueves","Detalle_Sesion":"55' Activación Umbral Corto | 15' cal. + 4 x 5' ritmo umbral Z4 en terreno ondulado (rec. 2'30\") + 15' suave (+320m)."},{"ID_Cardio":"TR-S13-D5","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Preparar el bloque pico de las semanas 14-15."},{"ID_Cardio":"TR-S13-D6","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Sábado","Detalle_Sesion":"2h30 Trail Montaña Fluido | Salida controlada (+1.150m) en Z2. Sensaciones ligeras."},{"ID_Cardio":"TR-S13-D7","Fase":"F2 - Específica","Semana":"Sem 13","Fechas_Semana":"08/03/2027 - 14/03/2027","Enfoque_Semana":"SEMANA DE DESCARGA 3 (Asimilación)","Volumen_Semanal":"6h 25m +1.750 m D+","Dia":"Domingo","Detalle_Sesion":"2h05 Bici Carretera Z2 | 60 km llanos/ondulados en Z2 pura."},{"ID_Cardio":"TR-S14-D1","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 15' movilidad + trabajo excéntrico suave sóleo/gemelo."},{"ID_Cardio":"TR-S14-D2","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici Tempo Aeróbico | 15' Z2 + 45' Z3 baja sostenida (85 rpm) + 15' Z2."},{"ID_Cardio":"TR-S14-D3","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Miércoles","Detalle_Sesion":"60' Trail Suave Montaña | Rodaje regenerativo Z2 baja (+300m)."},{"ID_Cardio":"TR-S14-D4","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Jueves","Detalle_Sesion":"75' Cuestas de Potencia Aeróbica | 15' cal. + 5 x 7' subida 10% en Z4 con bastones (rec. bajada controlada) + 10' suave (+680m)."},{"ID_Cardio":"TR-S14-D5","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Hidratación intensa y carga de HC."},{"ID_Cardio":"TR-S14-D6","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Sábado","Detalle_Sesion":"4h15 Trail Alta Montaña | Ruta larga con subidas largas y bajadas técnicas (+2.200m). 80 g HC/h + sales."},{"ID_Cardio":"TR-S14-D7","Fase":"F2 - Específica","Semana":"Sem 14","Fechas_Semana":"15/03/2027 - 21/03/2027","Enfoque_Semana":"Pre-Pico Específico (Carga 1)","Volumen_Semanal":"10h 30m +3.550 m D+","Dia":"Domingo","Detalle_Sesion":"3h45 Back-to-Back Específico | 2h00 trail suave por sendero (+750m) + 1h45 bici/rodillo Z2."},{"ID_Cardio":"TR-S15-D1","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Movilidad completa + descarga miofascial."},{"ID_Cardio":"TR-S15-D2","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Martes","Detalle_Sesion":"75' Bici Z2 Pura | Rodaje aeróbico controlado para llegar fresco al jueves y sábado."},{"ID_Cardio":"TR-S15-D3","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Miércoles","Detalle_Sesion":"60' Trail Muy Suave | 45' Z1 (+200m) + 15' movilidad y estiramientos."},{"ID_Cardio":"TR-S15-D4","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Jueves","Detalle_Sesion":"75' Test Ritmo Ultra (Umbral) | 15' cal. + 3 x 15' terreno rompepiernas a ritmo objetivo ultra (Z3 alta, rec. 3') + 10' suave (+650m)."},{"ID_Cardio":"TR-S15-D5","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso absoluto. | Todo el material y nutrición listos para el sábado."},{"ID_Cardio":"TR-S15-D6","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Sábado","Detalle_Sesion":"4h30 TIRADA PICO ULTRA 69K | Máxima tirada de toda la preparación (+2.400m). Todo el equipo de carrera, bastones y 80 g HC/h."},{"ID_Cardio":"TR-S15-D7","Fase":"F2 - Específica","Semana":"Sem 15","Fechas_Semana":"22/03/2027 - 28/03/2027","Enfoque_Semana":"SEMANA PICO MÁXIMO (Mayor Carga Total)","Volumen_Semanal":"11h 00m +3.850 m D+","Dia":"Domingo","Detalle_Sesion":"3h40 Back-to-Back Post-Pico | 3h40 bici carretera Z2 o skimo suave (+1.000m) para sumar volumen sin más impacto articular."},{"ID_Cardio":"TR-S16-D1","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Masaje de descarga o foam roller profundo."},{"ID_Cardio":"TR-S16-D2","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Martes","Detalle_Sesion":"65' Bici / Rodillo Z2 | Rodaje aeróbico cómodo a 90 rpm."},{"ID_Cardio":"TR-S16-D3","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Miércoles","Detalle_Sesion":"50' Trail Suave | Sendero fácil (+200m) en Z1-Z2 baja."},{"ID_Cardio":"TR-S16-D4","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Jueves","Detalle_Sesion":"65' Fartlek Controlado | 15' cal. + 6 x 4' en Z3-Z4 (rec. 2'30\" suave) + 15' suave (+450m)."},{"ID_Cardio":"TR-S16-D5","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Mantener proteína alta y sueño 8h."},{"ID_Cardio":"TR-S16-D6","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Sábado","Detalle_Sesion":"3h15 Trail Montaña (Bajada carga) | Salida específica (+1.500m) a ritmo cómodo Z2. Sin exprimir en bajadas."},{"ID_Cardio":"TR-S16-D7","Fase":"F2 - Específica","Semana":"Sem 16","Fechas_Semana":"29/03/2027 - 04/04/2027","Enfoque_Semana":"Transición a Tapering (Bajada 20%)","Volumen_Semanal":"8h 20m +2.500 m D+","Dia":"Domingo","Detalle_Sesion":"2h45 Bici Carretera Z2 | 75 km aeróbicos en Z2 pura para mantener capilarización."},{"ID_Cardio":"TR-S17-D1","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Priorizar sueño (8h) y movilidad suave."},{"ID_Cardio":"TR-S17-D2","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Martes","Detalle_Sesion":"55' Bici / Rodillo Z2 | Pedaleo ágil (92 rpm) en Z2 baja."},{"ID_Cardio":"TR-S17-D3","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Miércoles","Detalle_Sesion":"45' Trail Suave Llano/Ondulado | Trote fácil (+150m) en Z1-Z2 baja."},{"ID_Cardio":"TR-S17-D4","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Jueves","Detalle_Sesion":"55' Chispazos Umbral (Mantenimiento) | 15' cal. + 4 x 4' ritmo vivo Z4 en subida tendida (rec. 3') + 15' suave (+350m)."},{"ID_Cardio":"TR-S17-D5","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | (Última sesión de pierna en gym muy suave RIR 3-4)."},{"ID_Cardio":"TR-S17-D6","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Sábado","Detalle_Sesion":"2h15 Trail Montaña Recordatorio | Subida y bajada fluida (+1.100m) en Z2. Terminar con sensación de querer correr más."},{"ID_Cardio":"TR-S17-D7","Fase":"F3 - Tapering","Semana":"Sem 17","Fechas_Semana":"05/04/2027 - 11/04/2027","Enfoque_Semana":"Tapering Fase 1 (-40% Volumen)","Volumen_Semanal":"6h 15m +1.750 m D+","Dia":"Domingo","Detalle_Sesion":"1h45 Bici Suave Z1-Z2 | 50 km llanos a ritmo conversacional muy cómodo."},{"ID_Cardio":"TR-S18-D1","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso total. | (En gym: solo 2 sesiones torso mantenimiento RIR 3-4; cero pierna)."},{"ID_Cardio":"TR-S18-D2","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Martes","Detalle_Sesion":"45' Rodillo / Bici Soltura | Pedaleo muy fácil (95 rpm) en Z1-Z2 baja."},{"ID_Cardio":"TR-S18-D3","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Miércoles","Detalle_Sesion":"40' Trail Suave + Rectas | 30' trote Z1 (+100m) + 5 rectas de 20\" alegres con recuperación completa."},{"ID_Cardio":"TR-S18-D4","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Jueves","Detalle_Sesion":"45' Activación Neuromuscular | 15' cal. + 5 x 2' a ritmo carrera/Z4 suave (rec. 3') + 15' muy suave (+250m)."},{"ID_Cardio":"TR-S18-D5","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Revisar checklist de material, zapatillas y dorsales."},{"ID_Cardio":"TR-S18-D6","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Sábado","Detalle_Sesion":"1h30 Trail Montaña Corto | Salida corta (+650m) en Z2 cómoda. Probar exactamente la ropa y mochila del día D."},{"ID_Cardio":"TR-S18-D7","Fase":"F3 - Tapering","Semana":"Sem 18","Fechas_Semana":"12/04/2027 - 18/04/2027","Enfoque_Semana":"Tapering Fase 2 (-55% Volumen)","Volumen_Semanal":"4h 30m +1.100 m D+","Dia":"Domingo","Detalle_Sesion":"1h10 Bici Muy Suave Z1 | Soltar piernas 35 km llanos sin nada de resistencia."},{"ID_Cardio":"TR-S19-D1","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | Último gym torso muy ligero (25' RIR 4). Hidratación con electrolitos."},{"ID_Cardio":"TR-S19-D2","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Martes","Detalle_Sesion":"35' Rodillo / Bici Muy Suave | Z1 pura (<65% FCmáx) solo para activar riego sanguíneo."},{"ID_Cardio":"TR-S19-D3","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Miércoles","Detalle_Sesion":"30' Trote Suave + 4 Rectas | 25' llano muy fácil + 4 progresivos de 20\" (rec. 1' andando)."},{"ID_Cardio":"TR-S19-D4","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Jueves","Detalle_Sesion":"Descanso total. | INICIO CARGA DE CARBOHIDRATOS (8-9 g HC/kg peso corporal: arroz, pasta, pan, miel)."},{"ID_Cardio":"TR-S19-D5","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Viernes","Detalle_Sesion":"Descanso total / Viaje / Briefing. | Continúa Carga HC baja en fibra. Preparar bidones, geles y bastones."},{"ID_Cardio":"TR-S19-D6","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Sábado","Detalle_Sesion":"SÁBADO 24 DE ABRIL 2027: | ¡CARRERA ULTRA TRAIL 69 KM +3.300M D+! | Salir conservador 1ª mitad + 70-80 g HC/h."},{"ID_Cardio":"TR-S19-D7","Fase":"F3 - Tapering","Semana":"Sem 19","Fechas_Semana":"19/04/2027 - 25/04/2027","Enfoque_Semana":"SEMANA DE LA CARRERA ULTRA 69 KM +3.300M","Volumen_Semanal":"CARRERA 69 KM +3.300M","Dia":"Domingo","Detalle_Sesion":"Domingo 25 Abril: Recuperación. | Paseo suave 20-30', hidratación, proteína alta y comida libre."},{"ID_Cardio":"TR-S20-D1","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Lunes","Detalle_Sesion":"Descanso total. | Sueño reparador + alimentación normocalórica (~2.800 kcal) para reparar tejido."},{"ID_Cardio":"TR-S20-D2","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Martes","Detalle_Sesion":"30' Bici / Rodillo Muy Suave | Z1 (<60% FCmáx) solo para movilizar articulaciones sin carga."},{"ID_Cardio":"TR-S20-D3","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Miércoles","Detalle_Sesion":"Descanso de carrera. | Movilidad suave y paseo 8.000 pasos."},{"ID_Cardio":"TR-S20-D4","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Jueves","Detalle_Sesion":"40' Bici / Rodillo Z1 | Pedaleo suave de oxigenación. (Retomar gym torso muy suave RIR 3)."},{"ID_Cardio":"TR-S20-D5","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Viernes","Detalle_Sesion":"Descanso completo. | Masaje de descarga o baños de contraste."},{"ID_Cardio":"TR-S20-D6","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Sábado","Detalle_Sesion":"50' Paseo Montaña o Bici Suave | Sin correr todavía. Dejar que tendones y micro-roturas sanen al 100%."},{"ID_Cardio":"TR-S20-D7","Fase":"F4 - Verano","Semana":"Sem 20","Fechas_Semana":"26/04/2027 - 02/05/2027","Enfoque_Semana":"Post-Ultra Semana 1 (Regeneración Total)","Volumen_Semanal":"2h 00m (Cero Impacto)","Dia":"Domingo","Detalle_Sesion":"Descanso / Paseo familiar. | 10.000 pasos tranquilos."},{"ID_Cardio":"TR-S21-D1","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | (Retomar rutina completa de 5 días de gimnasio con pesos moderados)."},{"ID_Cardio":"TR-S21-D2","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Martes","Detalle_Sesion":"45' Bici Carretera Z2 | Rodaje aeróbico cómodo en llano."},{"ID_Cardio":"TR-S21-D3","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Miércoles","Detalle_Sesion":"35' Primer Trote Suave | Sendero blando/tierra (+100m) en Z1-Z2 baja. Comprobar sensaciones articulares."},{"ID_Cardio":"TR-S21-D4","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Jueves","Detalle_Sesion":"45' Bici / Rodillo Z2 | Cadencia alegre (90 rpm) sin estrés muscular."},{"ID_Cardio":"TR-S21-D5","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Viernes","Detalle_Sesion":"Descanso cardio. | (Prioridad gimnasio Torso Push)."},{"ID_Cardio":"TR-S21-D6","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Sábado","Detalle_Sesion":"1h15 Trail Suave por Disfrute | Ruta bonita (+350m) sin reloj ni objetivo de ritmo."},{"ID_Cardio":"TR-S21-D7","Fase":"F4 - Verano","Semana":"Sem 21","Fechas_Semana":"03/05/2027 - 09/05/2027","Enfoque_Semana":"Post-Ultra Semana 2 (Retorno Progresivo)","Volumen_Semanal":"3h 40m +450 m D+","Dia":"Domingo","Detalle_Sesion":"1h20 Bici Carretera Z2 | 40 km llanos/ondulados a ritmo agradable."},{"ID_Cardio":"TR-S22-D1","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 10.000 pasos diarios (NEAT alto para oxidación de grasa)."},{"ID_Cardio":"TR-S22-D2","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Martes","Detalle_Sesion":"55' Bici / Rodillo Z2 Pura | 65-75% FCmáx constante. Gasto calórico limpio sin interferir con pesas."},{"ID_Cardio":"TR-S22-D3","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Cero cardio tarde para maximizar recuperación de cuádriceps/glúteo."},{"ID_Cardio":"TR-S22-D4","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Jueves","Detalle_Sesion":"45' Trail Fartlek Divertido | 10' cal. + 25' jugando con cambios de ritmo por sensaciones + 10' suave (+250m)."},{"ID_Cardio":"TR-S22-D5","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Descanso aeróbico."},{"ID_Cardio":"TR-S22-D6","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Sábado","Detalle_Sesion":"1h35 Trail Montaña Medio | Salida ágil (+600m) en Z2-Z3 baja. Disfrutar de la chispa post-ultra."},{"ID_Cardio":"TR-S22-D7","Fase":"F4 - Verano","Semana":"Sem 22","Fechas_Semana":"10/05/2027 - 16/05/2027","Enfoque_Semana":"Corte Estético Sem 1 (Déficit 2.450 kcal)","Volumen_Semanal":"4h 45m +850 m D+","Dia":"Domingo","Detalle_Sesion":"1h30 Bici Carretera Aeróbica | 45-50 km en Z2-Z3 baja (68-78% FCmáx)."},{"ID_Cardio":"TR-S23-D1","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 10.500 pasos diarios + movilidad."},{"ID_Cardio":"TR-S23-D2","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Martes","Detalle_Sesion":"60' Bici / Rodillo Z2 | Bloque continuo en Z2 pura (88-92 rpm)."},{"ID_Cardio":"TR-S23-D3","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Foco en tensión mecánica y congestión."},{"ID_Cardio":"TR-S23-D4","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Jueves","Detalle_Sesion":"50' Trail Tempo Ágil | 12' cal. + 28' terreno ondulado a ritmo vivo Z3 + 10' suave (+300m)."},{"ID_Cardio":"TR-S23-D5","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Descanso aeróbico."},{"ID_Cardio":"TR-S23-D6","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Sábado","Detalle_Sesion":"1h40 Trail Montaña | Ruta técnica divertida (+650m) en Z2-Z3."},{"ID_Cardio":"TR-S23-D7","Fase":"F4 - Verano","Semana":"Sem 23","Fechas_Semana":"17/05/2027 - 23/05/2027","Enfoque_Semana":"Corte Estético Sem 2 (Déficit 2.450 kcal)","Volumen_Semanal":"5h 05m +950 m D+","Dia":"Domingo","Detalle_Sesion":"1h35 Bici Carretera | 50 km con 1 puerto tendido en Z2-Z3 baja."},{"ID_Cardio":"TR-S24-D1","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 10.500 pasos diarios."},{"ID_Cardio":"TR-S24-D2","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Martes","Detalle_Sesion":"60' Bici + Intervalos Cortos | 15' Z2 + 6 x 2' Z3-Z4 (rec. 2' Z2) + 21' Z2."},{"ID_Cardio":"TR-S24-D3","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Prioridad recuperación tren inferior."},{"ID_Cardio":"TR-S24-D4","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Jueves","Detalle_Sesion":"50' Cuestas Cortas Chispa | 15' cal. + 8 x 1'30\" subida rápida Z4 (rec. bajada) + 12' suave (+300m)."},{"ID_Cardio":"TR-S24-D5","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Descanso aeróbico."},{"ID_Cardio":"TR-S24-D6","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Sábado","Detalle_Sesion":"1h50 Trail Montaña | Salida matinal (+750m) a ritmo alegre sin agotar."},{"ID_Cardio":"TR-S24-D7","Fase":"F4 - Verano","Semana":"Sem 24","Fechas_Semana":"24/05/2027 - 30/05/2027","Enfoque_Semana":"Corte Estético Sem 3 (Déficit 2.400 kcal)","Volumen_Semanal":"5h 20m +1.050 m D+","Dia":"Domingo","Detalle_Sesion":"1h40 Bici Carretera | 55 km aeróbicos en grupo o en solitario (Z2)."},{"ID_Cardio":"TR-S25-D1","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso total. | 10.000 pasos tranquilos."},{"ID_Cardio":"TR-S25-D2","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Martes","Detalle_Sesion":"45' Bici / Rodillo Suave | Z2 baja (65-70% FCmáx)."},{"ID_Cardio":"TR-S25-D3","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Reducir 25% series para limpiar fatiga."},{"ID_Cardio":"TR-S25-D4","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Jueves","Detalle_Sesion":"40' Trail Suave Por Sensaciones | Sendero fácil (+200m) en Z2."},{"ID_Cardio":"TR-S25-D5","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | (Subir HC el sábado a mantenimiento para reavivar metabolismo)."},{"ID_Cardio":"TR-S25-D6","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Sábado","Detalle_Sesion":"1h20 Trail Montaña Corto | Salida fluida (+450m) en Z2."},{"ID_Cardio":"TR-S25-D7","Fase":"F4 - Verano","Semana":"Sem 25","Fechas_Semana":"31/05/2027 - 06/06/2027","Enfoque_Semana":"Descarga Estética (Refeed Calórico)","Volumen_Semanal":"4h 00m +650 m D+","Dia":"Domingo","Detalle_Sesion":"1h15 Bici Carretera Suave | 40 km llanos en Z1-Z2."},{"ID_Cardio":"TR-S26-D1","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 11.000 pasos diarios."},{"ID_Cardio":"TR-S26-D2","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Martes","Detalle_Sesion":"60' Bici / Rodillo Z2 Pura | Gasto energético constante sin fatigar SNC."},{"ID_Cardio":"TR-S26-D3","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Mantener cargas pesadas para retener masa magra."},{"ID_Cardio":"TR-S26-D4","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Jueves","Detalle_Sesion":"50' Trail Cambios de Ritmo | 12' cal. + 8 x (2' Z4 / 2' Z2) + 6' suave (+300m)."},{"ID_Cardio":"TR-S26-D5","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Descanso aeróbico."},{"ID_Cardio":"TR-S26-D6","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Sábado","Detalle_Sesion":"1h50 Trail Montaña Verano | Salida temprana (+750m) antes del calor."},{"ID_Cardio":"TR-S26-D7","Fase":"F4 - Verano","Semana":"Sem 26","Fechas_Semana":"07/06/2027 - 13/06/2027","Enfoque_Semana":"Corte Final Verano 1 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 25m +1.050 m D+","Dia":"Domingo","Detalle_Sesion":"1h45 Bici Carretera | 55-60 km aeróbicos en Z2-Z3 baja."},{"ID_Cardio":"TR-S27-D1","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 11.000 pasos diarios."},{"ID_Cardio":"TR-S27-D2","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Martes","Detalle_Sesion":"60' Bici Tempo Aeróbico | 15' Z2 + 30' Z3 baja + 15' Z2."},{"ID_Cardio":"TR-S27-D3","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Foco en estética y detalle muscular."},{"ID_Cardio":"TR-S27-D4","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Jueves","Detalle_Sesion":"50' Trail Ondulado Vivo | 10' cal. + 30' ritmo constante Z3 + 10' suave (+300m)."},{"ID_Cardio":"TR-S27-D5","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Descanso aeróbico."},{"ID_Cardio":"TR-S27-D6","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Sábado","Detalle_Sesion":"1h55 Trail Montaña | Ruta panorámica (+800m) en Z2-Z3."},{"ID_Cardio":"TR-S27-D7","Fase":"F4 - Verano","Semana":"Sem 27","Fechas_Semana":"14/06/2027 - 20/06/2027","Enfoque_Semana":"Corte Final Verano 2 (Déficit 2.350 kcal)","Volumen_Semanal":"5h 30m +1.100 m D+","Dia":"Domingo","Detalle_Sesion":"1h45 Bici Carretera | 60 km aeróbicos tempranos."},{"ID_Cardio":"TR-S28-D1","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Lunes","Detalle_Sesion":"Descanso cardio. | 10.500 pasos diarios."},{"ID_Cardio":"TR-S28-D2","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Martes","Detalle_Sesion":"55' Bici / Rodillo Z2 | Rodaje aeróbico constante."},{"ID_Cardio":"TR-S28-D3","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Miércoles","Detalle_Sesion":"Solo Gimnasio (Pierna B). | Cierre de bloque de fuerza/hipertrofia."},{"ID_Cardio":"TR-S28-D4","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Jueves","Detalle_Sesion":"45' Trail Chispa | 12' cal. + 6 x 2' Z4 (rec. 2') + 10' suave (+250m)."},{"ID_Cardio":"TR-S28-D5","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Viernes","Detalle_Sesion":"Solo Gimnasio (Torso Push). | Transición a mantenimiento estival."},{"ID_Cardio":"TR-S28-D6","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Sábado","Detalle_Sesion":"1h45 Trail Montaña | Salida de disfrute (+700m)."},{"ID_Cardio":"TR-S28-D7","Fase":"F4 - Verano","Semana":"Sem 28","Fechas_Semana":"21/06/2027 - 27/06/2027","Enfoque_Semana":"Cierre Definición (Objetivo 75,5 kg)","Volumen_Semanal":"5h 10m +950 m D+","Dia":"Domingo","Detalle_Sesion":"1h45 Bici Carretera | Ruta social de fin de semana (~75,5 kg y 11-12% grasa)."}],"compra":[{"ID_Compra":"CMP-01","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Plátanos","Formato_Envase":"A granel (por piezas)","Cantidad":"2 unidades","Aprovechamiento":"100% (2/2 uds)","Reparto_Exacto":"Mié pre-gym (1) + Jue pre-calidad 12:30 (1).","Comprado":false},{"ID_Compra":"CMP-02","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Manzanas, Naranjas y Kiwis","Formato_Envase":"A granel (por piezas)","Cantidad":"3 manz. + 2 nar. + 1 kiwi","Aprovechamiento":"100% (6/6 uds)","Reparto_Exacto":"Manzanas: Mar merienda, Mié merienda, Vie pre-gym | Naranjas: Mar des., Vie cena | Kiwi: Mié des.","Comprado":false},{"ID_Compra":"CMP-03","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Patatas y Boniato","Formato_Envase":"A granel (por piezas)","Cantidad":"500 g patata + 1 boniato (200 g)","Aprovechamiento":"100% exacto","Reparto_Exacto":"200 g boniato (Mar cena) + 220 g patata (Mié cena) + 280 g patata (Jue cena).","Comprado":false},{"ID_Compra":"CMP-04","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Verduras frescas (Batch Lun)","Formato_Envase":"A granel / piezas sueltas","Cantidad":"2 calabacines, 1 cebolla, 1 pimiento, 1 manojo espárragos, 150 g judías, 150 g champiñón + 150 g verdura Jue","Aprovechamiento":"100% exacto","Reparto_Exacto":"100 g calabacín (Mar com) + 150 g espárragos (Mar cen) + 150 g pimientos (Mié com) + 150 g judías (Mié cen) + 150 g verdura (Jue com) + 150 g champiñón (Jue cen) + 200 g calabacín/cebolla (Vie cen).","Comprado":false},{"ID_Compra":"CMP-05","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Fresas / Fresón","Formato_Envase":"Tarrina pequeña 250 g","Cantidad":"1 tarrina","Aprovechamiento":"100% (250/250 g)","Reparto_Exacto":"150 g Jueves desayuno + 100 g postre/merienda Jueves.","Comprado":false},{"ID_Compra":"CMP-06","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Arándanos frescos","Formato_Envase":"Tarrina pequeña 125-200 g","Cantidad":"1 tarrina","Aprovechamiento":"100% (100 g Viernes)","Reparto_Exacto":"100 g Viernes desayuno (si compras 200 g, guarda 100 g para Sábado/Lunes).","Comprado":false},{"ID_Compra":"CMP-07","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Aguacates maduros","Formato_Envase":"Bandeja 2 uds (~200 g pulpa)","Cantidad":"1 bandeja","Aprovechamiento":"75% + 25% para Sáb/Lun","Reparto_Exacto":"½ ud Jueves desayuno (50 g) + 1 ud entera Viernes merienda (100 g); sobra ½ ud para Lunes.","Comprado":false},{"ID_Compra":"CMP-08","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Brotes tiernos / Ensalada","Formato_Envase":"Bolsa pequeña 100-150 g","Cantidad":"1 bolsa","Aprovechamiento":"100% (100 g Viernes)","Reparto_Exacto":"100 g Viernes comida (ensalada completa de lentejas y pollo).","Comprado":false},{"ID_Compra":"CMP-09","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"2. Carnicería y Charcutería","Producto":"Pechuga de pollo fileteada","Formato_Envase":"Bandeja pequeña ~400 g (o 2 filetes)","Cantidad":"400 g exactos","Aprovechamiento":"100% (400/400 g)","Reparto_Exacto":"200 g Miércoles comida + 200 g Viernes comida (ensalada).","Comprado":false},{"ID_Compra":"CMP-10","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"2. Carnicería y Charcutería","Producto":"Carne picada 100% vacuno","Formato_Envase":"Bandeja 400 g","Cantidad":"1 bandeja (400 g)","Aprovechamiento":"50% + 50% congelar","Reparto_Exacto":"200 g Martes comida (boloñesa) + congelar 200 g en porción individual para Sábado comida.","Comprado":false},{"ID_Compra":"CMP-11","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"2. Carnicería y Charcutería","Producto":"Filetes de pechuga de pavo","Formato_Envase":"Bandeja pequeña ~300 g (2 filetes)","Cantidad":"1 bandeja (300 g)","Aprovechamiento":"50% + 50% congelar","Reparto_Exacto":"150 g Jueves comida + congelar 150 g para la semana siguiente.","Comprado":false},{"ID_Compra":"CMP-12","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"2. Carnicería y Charcutería","Producto":"Lomo de cerdo magro","Formato_Envase":"Bandeja pequeña / Al corte","Cantidad":"200 g (1-2 filetes)","Aprovechamiento":"100% (200/200 g)","Reparto_Exacto":"200 g Miércoles cena.","Comprado":false},{"ID_Compra":"CMP-13","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"3. Pescadería y Congelados","Producto":"Salmón fresco en lomos","Formato_Envase":"Al corte pescadería (1 lomo 180 g)","Cantidad":"1 lomo (180 g)","Aprovechamiento":"100% (180/180 g)","Reparto_Exacto":"180 g Martes cena al horno junto al boniato.","Comprado":false},{"ID_Compra":"CMP-14","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"3. Pescadería y Congelados","Producto":"Emperador / Pez espada","Formato_Envase":"Al corte pescadería (1 rodaja 200 g)","Cantidad":"1 rodaja (200 g)","Aprovechamiento":"100% (200/200 g)","Reparto_Exacto":"200 g Jueves cena.","Comprado":false},{"ID_Compra":"CMP-15","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"4. Huevos y Lácteos Sin Lactosa","Producto":"Leche semidesnatada Sin Lactosa","Formato_Envase":"Brick 1 L (1.000 ml)","Cantidad":"1 brick","Aprovechamiento":"50% Mar-Vie (500 ml)","Reparto_Exacto":"250 ml Mié desayuno + 250 ml Vie desayuno (los 500 ml restantes cubren Sáb merienda y Lun desayuno).","Comprado":false},{"ID_Compra":"CMP-16","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"4. Huevos y Lácteos Sin Lactosa","Producto":"Claras de huevo líquidas","Formato_Envase":"Botella pequeña 300 ml","Cantidad":"1 botella","Aprovechamiento":"100% (300/300 ml)","Reparto_Exacto":"150 ml Jueves desayuno + 150 ml Viernes cena (tortilla).","Comprado":false},{"ID_Compra":"CMP-17","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"4. Huevos y Lácteos Sin Lactosa","Producto":"Huevos frescos talla L","Formato_Envase":"Estuche 12 uds (caducidad >3 sem.)","Cantidad":"1 docena","Aprovechamiento":"67% (8/12 uds)","Reparto_Exacto":"3 huevos Mar desayuno + 2 huevos Jue desayuno + 3 huevos Vie cena (sobran 4 uds para la semana siguiente).","Comprado":false},{"ID_Compra":"CMP-18","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"5. Panadería","Producto":"Pan integral rebanado","Formato_Envase":"Paquete 450 g","Cantidad":"1 paquete","Aprovechamiento":"53% Mar-Vie (240 g)","Reparto_Exacto":"90 g Mar des. + 90 g Jue des. + 60 g Vie mer. (los 210 g restantes cubren Dom merienda y Lun merienda).","Comprado":false},{"ID_Compra":"CMP-19","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"5. Panadería","Producto":"Pan blanco","Formato_Envase":"1 barra normal (~200 g)","Cantidad":"1 barra","Aprovechamiento":"30% + 70% congelar","Reparto_Exacto":"60 g Jueves merienda + congelar 110 g en bolsa para el desayuno pre-trail del Sábado.","Comprado":false},{"ID_Compra":"CMP-20","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"6. Botes y Latas (Cero Sobras)","Producto":"Lentejas cocidas en bote","Formato_Envase":"Tarro cristal 570 g (400 g esc.)","Cantidad":"1 tarro","Aprovechamiento":"100% (400/400 g)","Reparto_Exacto":"280 g Jueves comida + 120 g Viernes comida ensalada (bote 100% terminado).","Comprado":false},{"ID_Compra":"CMP-21","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"6. Botes y Latas (Cero Sobras)","Producto":"Atún claro al natural","Formato_Envase":"Pack 3 latas (3x56 g = 168 g esc.)","Cantidad":"1 pack","Aprovechamiento":"67% (2/3 latas)","Reparto_Exacto":"2 latas Viernes merienda (112 g) + 1 lata guardada para Lunes cena.","Comprado":false},{"ID_Compra":"CMP-22","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"6. Botes y Latas (Cero Sobras)","Producto":"Tomate natural triturado","Formato_Envase":"Bote / Brick 400 g","Cantidad":"1 bote","Aprovechamiento":"63% + 37% Sábado","Reparto_Exacto":"100 g Mar desayuno + 150 g Mar comida (boloñesa); los 150 g restantes van directos a la pasta del Sábado.","Comprado":false},{"ID_Compra":"CMP-23","Dia_Compra":"Lunes (Cubre Mar-Vie)","Seccion":"7. Despensa Seca (Revisar Stock)","Producto":"Arroz blanco, Pasta integral, Avena, Dátiles, Tortitas, Crema cacahuete, Miel, Nueces, Almendras, AOVE","Formato_Envase":"Envases despensa","Cantidad":"Según stock en casa","Aprovechamiento":"Larga duración","Reparto_Exacto":"Gasto Mar-Vie: 110 g arroz, 100 g pasta, 145 g avena, 65 g dátiles/pasas, 56 g tortitas.","Comprado":false},{"ID_Compra":"CMP-24","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Plátanos","Formato_Envase":"A granel (por piezas)","Cantidad":"4 unidades","Aprovechamiento":"100% (4/4 uds)","Reparto_Exacto":"Sáb desayuno (1) + Dom desayuno (1) + Lun pre-gym (1) + 1 para ruta finde.","Comprado":false},{"ID_Compra":"CMP-25","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Patatas y Boniato","Formato_Envase":"A granel (por piezas)","Cantidad":"750 g patata + 1 boniato (250 g)","Aprovechamiento":"100% exacto","Reparto_Exacto":"250 g patata (Sáb cena) + 250 g boniato (Dom cena) + 250 g patata (Lun cena).","Comprado":false},{"ID_Compra":"CMP-26","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (A Granel)","Producto":"Verduras frescas (Batch Vie)","Formato_Envase":"A granel / piezas sueltas","Cantidad":"1 brócoli (300 g), 1 pimiento rojo (150 g), 150 g verdura salteada Dom + 1 tomate natural","Aprovechamiento":"100% exacto","Reparto_Exacto":"150 g brócoli (Sáb cen) + 150 g verdura (Dom com) + 150 g pimientos (Dom cen) + 150 g brócoli (Lun com) + tomate (Dom/Lun merienda).","Comprado":false},{"ID_Compra":"CMP-27","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Arándanos frescos","Formato_Envase":"Tarrina pequeña 125 g","Cantidad":"1 tarrina (o usar sobrante Lun)","Aprovechamiento":"100% (100 g Lunes)","Reparto_Exacto":"100 g Lunes desayuno post-gym.","Comprado":false},{"ID_Compra":"CMP-28","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (Envasado)","Producto":"Brotes tiernos / Ensalada","Formato_Envase":"Bolsa pequeña 80-100 g","Cantidad":"1 bolsa","Aprovechamiento":"100% (80 g Lunes)","Reparto_Exacto":"80 g Lunes cena acompañando merluza y patata.","Comprado":false},{"ID_Compra":"CMP-29","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"1. Fruta y Verdura (De Despensa/Lun)","Producto":"Aguacate maduro","Formato_Envase":"Ya comprado el lunes","Cantidad":"½ unidad restante del lunes","Aprovechamiento":"100% (50 g Lunes)","Reparto_Exacto":"½ aguacate (50 g) para la merienda del Lunes.","Comprado":false},{"ID_Compra":"CMP-30","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"2. Carnicería y Charcutería","Producto":"Pechuga de pollo fileteada","Formato_Envase":"Bandeja ~400 g (2 filetes)","Cantidad":"400 g exactos","Aprovechamiento":"100% (400/400 g)","Reparto_Exacto":"200 g Domingo comida post-ruta + 200 g Lunes comida.","Comprado":false},{"ID_Compra":"CMP-31","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"2. Carnicería y Charcutería","Producto":"Fiambre Pechuga de Pavo (>90%)","Formato_Envase":"Pack doble 2x100 g (200 g)","Cantidad":"1 pack (200 g)","Aprovechamiento":"100% (200/200 g)","Reparto_Exacto":"100 g Domingo merienda + 100 g Lunes merienda.","Comprado":false},{"ID_Compra":"CMP-32","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"2. Carnicería y Charcutería","Producto":"Carne picada 100% vacuno","Formato_Envase":"Ya comprada el lunes (congelador)","Cantidad":"200 g descongelados el viernes","Aprovechamiento":"100% (200/200 g)","Reparto_Exacto":"200 g Sábado comida post-trail (con los 150 g de tomate triturado restantes del lunes).","Comprado":false},{"ID_Compra":"CMP-33","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"3. Pescadería y Congelados","Producto":"Salmón fresco en lomos","Formato_Envase":"Al corte pescadería (1 lomo 200 g)","Cantidad":"1 lomo (200 g)","Aprovechamiento":"100% (200/200 g)","Reparto_Exacto":"200 g Sábado cena al horno.","Comprado":false},{"ID_Compra":"CMP-34","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"3. Pescadería y Congelados","Producto":"Lomos de merluza sin piel","Formato_Envase":"Bolsa congelada 400 g (4 lomos)","Cantidad":"1 bolsa (4 lomos)","Aprovechamiento":"100% (4/4 lomos)","Reparto_Exacto":"2 lomos Domingo cena (200 g) + 2 lomos Lunes cena (170-200 g).","Comprado":false},{"ID_Compra":"CMP-35","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"4. Huevos y Lácteos (De Nevera)","Producto":"Leche semidesnatada Sin Lactosa","Formato_Envase":"Ya comprada el lunes (500 ml)","Cantidad":"500 ml restantes del brick","Aprovechamiento":"100% (1.000/1.000 ml)","Reparto_Exacto":"250 ml Sábado merienda + 250 ml Lunes desayuno (brick terminado al 100%).","Comprado":false},{"ID_Compra":"CMP-36","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"5. Panadería (De Nevera/Congelador)","Producto":"Pan integral y Pan blanco","Formato_Envase":"Ya comprados el lunes","Cantidad":"160 g pan integral + 110 g pan blanco","Aprovechamiento":"100% (envases vacíos)","Reparto_Exacto":"110 g pan blanco (Sáb desayuno pre-trail) + 80 g pan int. (Dom mer.) + 80 g pan int. (Lun mer.).","Comprado":false},{"ID_Compra":"CMP-37","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"6. Botes y Latas (De Despensa)","Producto":"Atún claro al natural","Formato_Envase":"Ya comprado el lunes (1 lata)","Cantidad":"1 lata restante del pack de 3","Aprovechamiento":"100% (3/3 latas)","Reparto_Exacto":"1 lata (56 g) para la cena del Lunes.","Comprado":false},{"ID_Compra":"CMP-38","Dia_Compra":"Viernes (Cubre Sab-Lun)","Seccion":"7. Despensa Seca y Suplementación","Producto":"Arroz blanco, Pasta integral, Avena, Miel, Pasas, Nueces, Crema cacahuete, Geles/Isotónico","Formato_Envase":"Envases despensa","Cantidad":"Revisar geles/isotónico finde","Aprovechamiento":"Larga duración","Reparto_Exacto":"Gasto Sáb-Lun: 250 g arroz, 140 g pasta, 260 g avena, 30 g miel + geles ruta >2h30.","Comprado":false}],"menu":[{"ID_Dia":"DIA-01","Dia":"Lunes","Tipo_Carga":"Carga Media (Gym Pierna)","Kcal_Objetivo":2650,"Proteina_g":185,"Carbohidratos_g":310,"Grasas_g":74,"Comida_1_PreGym_Finde":"1 plátano maduro (120 g) + 15 g whey protein en agua + café solo","Comida_2_PostGym_Intra":"80 g copos de avena + 250 ml leche semidesnatada sin lactosa + 20 g whey protein + 15 g nueces + 100 g arándanos (½ tarrina)","Comida_3_Almuerzo":"110 g arroz blanco + 200 g pechuga de pollo (¼ bandeja) + 150 g brócoli salteado + 10 g AOVE","Comida_4_Merienda_PreCardio":"80 g pan integral + 100 g pechuga de pavo lonchas (½ pack) + ½ aguacate (50 g) + tomate natural","Comida_5_Cena":"170 g merluza (2 lomos) + 1 lata atún natural (56 g, cierra pack 3) + 250 g patata cocida/asada + 80 g brotes verdes (½ bolsa) + 10 g AOVE"},{"ID_Dia":"DIA-02","Dia":"Martes","Tipo_Carga":"Carga Media (Gym + Bici Z2)","Kcal_Objetivo":2650,"Proteina_g":185,"Carbohidratos_g":310,"Grasas_g":74,"Comida_1_PreGym_Finde":"30 g pasas o dátiles + 15 g whey protein en agua + café solo","Comida_2_PostGym_Intra":"90 g pan integral tostado + 3 huevos enteros (L) + 100 g tomate triturado (¼ bote) + 5 g AOVE + 1 naranja (180 g)","Comida_3_Almuerzo":"100 g pasta integral + 200 g carne picada vacuno (½ bandeja) + 150 g tomate triturado + 100 g calabacín + 10 g AOVE","Comida_4_Merienda_PreCardio":"PRE-BICI Z2 (17:30): 1 manzana (180 g) + 20 g crema cacahuete 100% + 2 tortitas de arroz (16 g)","Comida_5_Cena":"180 g salmón fresco (1 lomo) + 200 g boniato asado + 150 g espárragos verdes + 5 g AOVE"},{"ID_Dia":"DIA-03","Dia":"Miércoles","Tipo_Carga":"Carga Media (Pierna B + Suave)","Kcal_Objetivo":2650,"Proteina_g":185,"Carbohidratos_g":310,"Grasas_g":74,"Comida_1_PreGym_Finde":"1 plátano (120 g) + 15 g whey protein en agua + café solo","Comida_2_PostGym_Intra":"85 g copos de avena + 250 ml leche semidesnatada sin lactosa + 25 g whey protein + 15 g almendras + 1 kiwi (100 g)","Comida_3_Almuerzo":"110 g arroz blanco + 200 g pechuga de pollo (¼ bandeja) + 150 g pimientos asados + 10 g AOVE","Comida_4_Merienda_PreCardio":"PRE-RODAJE SUAVE (18:00): 1 manzana (180 g) + 2 tortitas de maíz (16 g) + 15 g whey protein en agua","Comida_5_Cena":"200 g lomo de cerdo magro + 220 g patata cocida + 150 g judías verdes + 10 g AOVE"},{"ID_Dia":"DIA-04","Dia":"Jueves","Tipo_Carga":"Carga Alta (Pull + Trail Calidad)","Kcal_Objetivo":3100,"Proteina_g":185,"Carbohidratos_g":425,"Grasas_g":73,"Comida_1_PreGym_Finde":"35 g dátiles Medjool + 15 g whey protein en agua + café solo","Comida_2_PostGym_Intra":"90 g pan integral tostado + 2 huevos L + 150 ml claras (½ botella) + ½ aguacate (50 g) + 150 g fresas","Comida_3_Almuerzo":"12:30 Pre-Calidad: 1 plátano (120 g) + 40 g tortitas maíz + 20 g miel\n14:45 Post-Calidad: 280 g lentejas cocidas bote (escurridas) + 150 g pavo + 150 g verdura + 10 g AOVE","Comida_4_Merienda_PreCardio":"MERIENDA RECUPERACIÓN (18:30): 60 g pan blanco + 25 g mermelada o miel + 20 g whey protein en agua","Comida_5_Cena":"200 g emperador o atún fresco + 280 g patata al vapor + 150 g champiñones salteados + 10 g AOVE"},{"ID_Dia":"DIA-05","Dia":"Viernes","Tipo_Carga":"Carga Baja (Solo Gym Torso)","Kcal_Objetivo":2350,"Proteina_g":185,"Carbohidratos_g":235,"Grasas_g":74,"Comida_1_PreGym_Finde":"1 manzana pequeña (130 g) + 15 g whey protein en agua + café solo","Comida_2_PostGym_Intra":"60 g copos de avena + 250 ml leche semidesnatada sin lactosa + 25 g whey protein + 15 g nueces + 100 g arándanos (termina tarrina)","Comida_3_Almuerzo":"Ensalada completa: 120 g lentejas cocidas (termina bote) + 200 g pechuga de pollo (¼ bandeja) + 100 g brotes verdes (termina bolsa) + 10 g AOVE","Comida_4_Merienda_PreCardio":"2 latas atún al natural (112 g) + 60 g pan integral + 1 aguacate entero (100 g, termina bandeja)","Comida_5_Cena":"Tortilla: 3 huevos L + 150 ml claras (termina botella) + 200 g calabacín y cebolla + 10 g AOVE + 1 naranja (180 g)"},{"ID_Dia":"DIA-06","Dia":"Sábado","Tipo_Carga":"Carga Alta (Trail Largo 3h+)","Kcal_Objetivo":3100,"Proteina_g":185,"Carbohidratos_g":425,"Grasas_g":73,"Comida_1_PreGym_Finde":"DESAYUNO PRE-TRAIL: 110 g pan + 30 g miel + 35 g whey + 1 plátano (120 g)","Comida_2_PostGym_Intra":"INTRA-TRAIL (>2h30): 60 g HC/hora extra (geles, isotónico, gominolas o membrillo)","Comida_3_Almuerzo":"POST-TRAIL (13:30): 140 g pasta integral (crudo) + 200 g carne picada vacuno (termina bandeja) + 150 g tomate triturado (termina bote) + 10 g AOVE","Comida_4_Merienda_PreCardio":"80 g copos de avena + 250 ml leche semidesnatada sin lactosa (termina brick 1 L) + 20 g whey protein + 15 g crema de cacahuete","Comida_5_Cena":"200 g salmón fresco (termina bandeja 2 lomos) + 250 g patata asada + 150 g brócoli + 5 g AOVE"},{"ID_Dia":"DIA-07","Dia":"Domingo","Tipo_Carga":"Carga Alta (Bici / Skimo 3h+)","Kcal_Objetivo":3100,"Proteina_g":185,"Carbohidratos_g":425,"Grasas_g":73,"Comida_1_PreGym_Finde":"DESAYUNO PRE-BICI/SKIMO: 100 g avena + 30 g whey en agua + 20 g pasas + 15 g nueces + 1 plátano (120 g)","Comida_2_PostGym_Intra":"INTRA-RUTA (>2h30): 50-60 g HC/hora extra (barritas, isotónico, plátano o dátiles)","Comida_3_Almuerzo":"POST-RUTA (14:00): 140 g arroz blanco + 200 g pechuga de pollo (termina bandeja) + 150 g verduras + 10 g AOVE","Comida_4_Merienda_PreCardio":"80 g pan integral (termina paquete) + 100 g pechuga de pavo lonchas (termina pack) + tomate rallado + 5 g AOVE","Comida_5_Cena":"200 g merluza (2 lomos, termina bolsa) + 250 g boniato o patata cocida + 150 g pimientos asados + 10 g AOVE"}]};
+const APP_DATA = {"gym": {"Lunes": {"enfoque": "PIERNA LARGO (A) — Fuerza Base, Cadena Post. y Glúteo", "volumen": "27 series efectivas · (Duración: ~80-85 min)", "exercises": [{"id": "lunes_5", "bloque": "1. Multiarticular Principal (SNC)", "name": "Sentadilla trasera barra libre", "details": "4 x 5-7 reps | RIR 2 · Descanso: 3'00\"", "sets": 4, "restSec": 180}, {"id": "lunes_6", "bloque": "2. Multiarticular Secundario", "name": "Peso Muerto Rumano (barra)", "details": "3 x 6-8 reps | RIR 2 · Descanso: 2'30\"", "sets": 3, "restSec": 150}, {"id": "lunes_7", "bloque": "3. Compuesto Estable / Glúteo", "name": "Hip Thrust pesado con barra/máq.", "details": "4 x 8-10 reps | RIR 1-2 · Descanso: 2'00\"", "sets": 4, "restSec": 120}, {"id": "lunes_8", "bloque": "4. Accesorio Hipertrofia", "name": "Prensa inclinada 45° (pies medios)", "details": "3 x 10-12 reps | RIR 1 · Descanso: 1'45\"", "sets": 3, "restSec": 105}, {"id": "lunes_9", "bloque": "5. Aislamiento Estiramiento 1", "name": "Curl femoral sentado (máquina)", "details": "3 x 10-12 reps | RIR 1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "lunes_10", "bloque": "6. Aislamiento Estiramiento 2", "name": "Abducción de cadera en máquina", "details": "3 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}, {"id": "lunes_11", "bloque": "7. Gemelo / Remate Metabólico", "name": "Gemelo de pie en prensa/máquina", "details": "4 x 10-12 reps (pausa 2\" abajo) · RIR 0-1 | Descanso: 1'00\"", "sets": 4, "restSec": 60}, {"id": "lunes_12", "bloque": "8. Core Estabilidad", "name": "Rueda abdominal o Crunch en polea", "details": "3 x 12-15 reps | RIR 1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}]}, "Martes": {"enfoque": "TORSO COMPLETO — Empuje + Tirón (Frecuencia 1)", "volumen": "24 series efectivas · (Duración: ~58-60 min)", "exercises": [{"id": "martes_5", "bloque": "1. Multiarticular Principal (SNC)", "name": "Press banca plano con barra", "details": "4 x 5-7 reps | RIR 2 · Descanso: 2'30\"", "sets": 4, "restSec": 150}, {"id": "martes_6", "bloque": "2. Multiarticular Secundario", "name": "Remo con pecho apoyado (Máquina T)", "details": "4 x 8-10 reps | RIR 1-2 · Descanso: 2'00\"", "sets": 4, "restSec": 120}, {"id": "martes_7", "bloque": "3. Compuesto Estable / Glúteo", "name": "Press inclinado mancuernas (30°)", "details": "3 x 8-10 reps | RIR 1 · Descanso: 1'45\"", "sets": 3, "restSec": 105}, {"id": "martes_8", "bloque": "4. Accesorio Hipertrofia", "name": "Jalón al pecho agarre neutro", "details": "3 x 10-12 reps | RIR 1 · Descanso: 1'30\"", "sets": 3, "restSec": 90}, {"id": "martes_9", "bloque": "5. Aislamiento Estiramiento 1", "name": "Elevaciones laterales en polea baja", "details": "4 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 4, "restSec": 60}, {"id": "martes_10", "bloque": "6. Aislamiento Estiramiento 2", "name": "Superserie Antagonista (sin fatiga SNC):", "details": "Curl barra Z (3x10-12) + Extensión tríceps polea sobre cabeza (3x10-12)", "sets": 3, "restSec": 90}]}, "Miércoles": {"enfoque": "PIERNA B (TRAIL) — Estabilidad, Estiramiento y Sóleo", "volumen": "19 series efectivas · (Duración: ~50 min)", "exercises": [{"id": "miércoles_5", "bloque": "1. Multiarticular Principal (SNC)", "name": "Sentadilla Búlgara (mancuernas)", "details": "3 x 8-10 reps/pierna | RIR 2 · Descanso: 1'45\" (entre piernas)", "sets": 3, "restSec": 105}, {"id": "miércoles_6", "bloque": "2. Multiarticular Secundario", "name": "Prensa unilateral o Step-Up controlado", "details": "3 x 10 reps/pierna | RIR 2 · Descanso: 1'30\"", "sets": 3, "restSec": 90}, {"id": "miércoles_7", "bloque": "3. Compuesto Estable / Glúteo", "name": "Curl femoral sentado (máquina)", "details": "3 x 10-12 reps | RIR 1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "miércoles_8", "bloque": "4. Accesorio Hipertrofia", "name": "Extensión de cuádriceps (bajada 3\")", "details": "3 x 12-15 reps | RIR 1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "miércoles_9", "bloque": "5. Aislamiento Estiramiento 1", "name": "Sóleo sentado (elevación talones)", "details": "4 x 15-20 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 4, "restSec": 60}, {"id": "miércoles_10", "bloque": "6. Aislamiento Estiramiento 2", "name": "Pallof Press en polea (anti-rotación)", "details": "3 x 12 reps/lado · Descanso: 0'45\"", "sets": 3, "restSec": 45}]}, "Jueves": {"enfoque": "TORSO PULL — Espalda, Deltoide Post. y Bíceps", "volumen": "23 series efectivas · (Duración: ~55 min)", "exercises": [{"id": "jueves_5", "bloque": "1. Multiarticular Principal (SNC)", "name": "Dominadas lastradas o Jalón pecho", "details": "4 x 6-8 reps | RIR 1-2 · Descanso: 2'15\"", "sets": 4, "restSec": 135}, {"id": "jueves_6", "bloque": "2. Multiarticular Secundario", "name": "Remo con pecho apoyado (agarre neutro)", "details": "3 x 8-10 reps | RIR 1 · Descanso: 1'45\"", "sets": 3, "restSec": 105}, {"id": "jueves_7", "bloque": "3. Compuesto Estable / Glúteo", "name": "Jalón unilateral en polea alta", "details": "3 x 10-12 reps/brazo | RIR 1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "jueves_8", "bloque": "4. Accesorio Hipertrofia", "name": "Pájaros en máquina (Peck-Deck inv.)", "details": "4 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 4, "restSec": 60}, {"id": "jueves_9", "bloque": "5. Aislamiento Estiramiento 1", "name": "Curl bíceps banco inclinado (45°)", "details": "3 x 10-12 reps | RIR 0-1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "jueves_10", "bloque": "6. Aislamiento Estiramiento 2", "name": "Curl predicador (Scott) o Martillo", "details": "3 x 10-12 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}, {"id": "jueves_11", "bloque": "7. Gemelo / Remate Metabólico", "name": "Face Pull en polea alta", "details": "3 x 15 reps | RIR 1 · Descanso: 0'45\"", "sets": 3, "restSec": 45}]}, "Viernes": {"enfoque": "TORSO PUSH — Pecho, Hombro y Tríceps", "volumen": "26 series efectivas · (Duración: ~58-60 min)", "exercises": [{"id": "viernes_5", "bloque": "1. Multiarticular Principal (SNC)", "name": "Press inclinado barra / multipower (30°)", "details": "4 x 6-8 reps | RIR 1-2 · Descanso: 2'15\"", "sets": 4, "restSec": 135}, {"id": "viernes_6", "bloque": "2. Multiarticular Secundario", "name": "Press militar sentado (mancuernas/máq.)", "details": "3 x 8-10 reps | RIR 1-2 · Descanso: 1'45\"", "sets": 3, "restSec": 105}, {"id": "viernes_7", "bloque": "3. Compuesto Estable / Glúteo", "name": "Press plano convergente o Fondos", "details": "3 x 10-12 reps | RIR 1 · Descanso: 1'30\"", "sets": 3, "restSec": 90}, {"id": "viernes_8", "bloque": "4. Accesorio Hipertrofia", "name": "Aperturas en polea o Peck-Deck", "details": "3 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}, {"id": "viernes_9", "bloque": "5. Aislamiento Estiramiento 1", "name": "Elevaciones laterales con mancuernas", "details": "4 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 4, "restSec": 60}, {"id": "viernes_10", "bloque": "6. Aislamiento Estiramiento 2", "name": "Extensión tríceps polea sobre cabeza", "details": "3 x 10-12 reps | RIR 0-1 · Descanso: 1'15\"", "sets": 3, "restSec": 75}, {"id": "viernes_11", "bloque": "7. Gemelo / Remate Metabólico", "name": "Extensión tríceps polea con cuerda", "details": "3 x 12-15 reps | RIR 0-1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}, {"id": "viernes_12", "bloque": "8. Core Estabilidad", "name": "Encogimientos abd. en polea alta", "details": "3 x 12-15 reps | RIR 1 · Descanso: 1'00\"", "sets": 3, "restSec": 60}]}}, "menu": {"Lunes": {"carga": "Carga Media (Gym Pierna)", "kcal": "2650", "prot": "185 g", "hc": "310 g", "grasa": "74 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "1 plátano maduro (120 g) + 15 g whey protein en agua + café solo"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "80 g copos de avena + 250 ml leche semidesnatada sin lactosa + 20 g whey protein + 15 g nueces + 100 g arándanos (½ tarrina)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "110 g arroz integral + 200 g pechuga de pollo (¼ bandeja) + 150 g brócoli salteado + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "80 g pan integral + 100 g pechuga de pavo lonchas (½ pack) + ½ aguacate (50 g) + tomate natural"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "170 g merluza (2 lomos) + 1 lata atún natural (56 g, cierra pack 3) + 250 g patata cocida/asada + 80 g brotes verdes (½ bolsa) + 10 g AOVE"}]}, "Martes": {"carga": "Carga Media (Gym + Bici Z2)", "kcal": "2650", "prot": "185 g", "hc": "310 g", "grasa": "74 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "30 g pasas o dátiles + 15 g whey protein en agua + café solo"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "90 g pan integral tostado + 3 huevos enteros (L) + 100 g tomate triturado (¼ bote) + 5 g AOVE + 1 naranja (180 g)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "100 g pasta integral + 200 g carne picada vacuno (½ bandeja) + 150 g tomate triturado + 100 g calabacín + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "PRE-BICI Z2 (17:30): 1 manzana (180 g) + 20 g crema cacahuete 100% + 2 tortitas de arroz (16 g)"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "180 g salmón fresco (1 lomo) + 200 g boniato asado + 150 g espárragos verdes + 5 g AOVE"}]}, "Miércoles": {"carga": "Carga Media (Pierna B + Suave)", "kcal": "2650", "prot": "185 g", "hc": "310 g", "grasa": "74 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "1 plátano (120 g) + 15 g whey protein en agua + café solo"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "85 g copos de avena + 250 ml leche semidesnatada sin lactosa + 25 g whey protein + 15 g almendras + 1 kiwi (100 g)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "110 g arroz integral + 200 g pechuga de pollo (¼ bandeja) + 150 g pimientos asados + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "PRE-RODAJE SUAVE (18:00): 1 manzana (180 g) + 2 tortitas de maíz (16 g) + 15 g whey protein en agua"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "200 g lomo de cerdo magro + 220 g patata cocida + 150 g judías verdes + 10 g AOVE"}]}, "Jueves": {"carga": "Carga Alta (Pull + Trail Calidad)", "kcal": "3100", "prot": "185 g", "hc": "425 g", "grasa": "73 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "35 g dátiles Medjool + 15 g whey protein en agua + café solo"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "90 g pan integral tostado + 2 huevos L + 150 ml claras (½ botella) + ½ aguacate (50 g) + 150 g fresas"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "12:30 Pre-Calidad: 1 plátano (120 g) + 40 g tortitas maíz + 20 g miel\n14:45 Post-Calidad: 280 g lentejas cocidas bote (escurridas) + 150 g pavo + 150 g verdura + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "MERIENDA RECUPERACIÓN (18:30): 60 g pan blanco + 25 g mermelada o miel + 20 g whey protein en agua"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "200 g emperador o atún fresco + 280 g patata al vapor + 150 g champiñones salteados + 10 g AOVE"}]}, "Viernes": {"carga": "Carga Baja (Solo Gym Torso)", "kcal": "2350", "prot": "185 g", "hc": "235 g", "grasa": "74 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "1 manzana pequeña (130 g) + 15 g whey protein en agua + café solo"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "60 g copos de avena + 250 ml leche semidesnatada sin lactosa + 25 g whey protein + 15 g nueces + 100 g arándanos (termina tarrina)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "Ensalada completa: 120 g lentejas cocidas (termina bote) + 200 g pechuga de pollo (¼ bandeja) + 100 g brotes verdes (termina bolsa) + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "2 latas atún al natural (112 g) + 60 g pan integral + 1 aguacate entero (100 g, termina bandeja)"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "Tortilla: 3 huevos L + 150 ml claras (termina botella) + 200 g calabacín y cebolla + 10 g AOVE + 1 naranja (180 g)"}]}, "Sábado": {"carga": "Carga Alta (Trail Largo 3h+)", "kcal": "3100", "prot": "185 g", "hc": "425 g", "grasa": "73 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "DESAYUNO PRE-TRAIL: 110 g pan + 30 g miel + 35 g whey + 1 plátano (120 g)"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "INTRA-TRAIL (>2h30): 60 g HC/hora extra (geles, isotónico, gominolas o membrillo)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "POST-TRAIL (13:30): 140 g pasta integral (crudo) + 200 g carne picada vacuno (termina bandeja) + 150 g tomate triturado (termina bote) + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "80 g copos de avena + 250 ml leche semidesnatada sin lactosa (termina brick 1 L) + 20 g whey protein + 15 g crema de cacahuete"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "200 g salmón fresco (termina bandeja 2 lomos) + 250 g patata asada + 150 g brócoli + 5 g AOVE"}]}, "Domingo": {"carga": "Carga Alta (Bici / Skimo 3h+)", "kcal": "3100", "prot": "185 g", "hc": "425 g", "grasa": "73 g", "meals": [{"label": "Comida 1 (05:45 AM Pre-Gym / 07:30 AM Finde)", "text": "DESAYUNO PRE-BICI/SKIMO: 100 g avena + 30 g whey en agua + 20 g pasas + 15 g nueces + 1 plátano (120 g)"}, {"label": "Comida 2 (07:15 AM Post-Gym / Intra-Entreno Finde)", "text": "INTRA-RUTA (>2h30): 50-60 g HC/hora extra (barritas, isotónico, plátano o dátiles)"}, {"label": "Comida 3 (13:30 - 15:15 PM Almuerzo)", "text": "POST-RUTA (14:00): 140 g arroz integral + 200 g pechuga de pollo (termina bandeja) + 150 g verduras + 10 g AOVE"}, {"label": "Comida 4 (17:30 - 18:45 PM Merienda / Pre-Cardio)", "text": "80 g pan integral (termina paquete) + 100 g pechuga de pavo lonchas (termina pack) + tomate rallado + 5 g AOVE"}, {"label": "Comida 5 (21:00 - 21:30 PM Cena)", "text": "200 g merluza (2 lomos, termina bolsa) + 250 g boniato o patata cocida + 150 g pimientos asados + 10 g AOVE"}]}}, "compra": {"lunes": [{"id": "cl_4", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Plátanos", "formato": "A granel (por piezas)", "cantidad": "2 unidades", "aprovechamiento": "100% (2/2 uds)", "reparto": "Mié pre-gym (1) + Jue pre-calidad 12:30 (1)."}, {"id": "cl_5", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Manzanas, Naranjas y Kiwis", "formato": "A granel (por piezas)", "cantidad": "3 manz. + 2 nar. + 1 kiwi", "aprovechamiento": "100% (6/6 uds)", "reparto": "Manzanas: Mar merienda, Mié merienda, Vie pre-gym | Naranjas: Mar des., Vie cena | Kiwi: Mié des."}, {"id": "cl_6", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Patatas y Boniato", "formato": "A granel (por piezas)", "cantidad": "500 g patata + 1 boniato (200 g)", "aprovechamiento": "100% exacto", "reparto": "200 g boniato (Mar cena) + 220 g patata (Mié cena) + 280 g patata (Jue cena)."}, {"id": "cl_7", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Verduras frescas (Batch Lun)", "formato": "A granel / piezas sueltas", "cantidad": "2 calabacines, 1 cebolla, 1 pimiento, 1 manojo espárragos, 150 g judías, 150 g champiñón + 150 g verdura Jue", "aprovechamiento": "100% exacto", "reparto": "100 g calabacín (Mar com) + 150 g espárragos (Mar cen) + 150 g pimientos (Mié com) + 150 g judías (Mié cen) + 150 g verdura (Jue com) + 150 g champiñón (Jue cen) + 200 g calabacín/cebolla (Vie cen)."}, {"id": "cl_8", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Fresas / Fresón", "formato": "Tarrina pequeña 250 g", "cantidad": "1 tarrina", "aprovechamiento": "100% (250/250 g)", "reparto": "150 g Jueves desayuno + 100 g postre/merienda Jueves."}, {"id": "cl_9", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Arándanos frescos", "formato": "Tarrina pequeña 125-200 g", "cantidad": "1 tarrina", "aprovechamiento": "100% (100 g Viernes)", "reparto": "100 g Viernes desayuno (si compras 200 g, guarda 100 g para Sábado/Lunes)."}, {"id": "cl_10", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Aguacates maduros", "formato": "Bandeja 2 uds (~200 g pulpa)", "cantidad": "1 bandeja", "aprovechamiento": "75% + 25% para Sáb/Lun", "reparto": "½ ud Jueves desayuno (50 g) + 1 ud entera Viernes merienda (100 g); sobra ½ ud para Lunes."}, {"id": "cl_11", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Brotes tiernos / Ensalada", "formato": "Bolsa pequeña 100-150 g", "cantidad": "1 bolsa", "aprovechamiento": "100% (100 g Viernes)", "reparto": "100 g Viernes comida (ensalada completa de lentejas y pollo)."}, {"id": "cl_12", "seccion": "2. Carnicería y Charcutería", "producto": "Pechuga de pollo fileteada", "formato": "Bandeja pequeña ~400 g (o 2 filetes)", "cantidad": "400 g exactos", "aprovechamiento": "100% (400/400 g)", "reparto": "200 g Miércoles comida + 200 g Viernes comida (ensalada)."}, {"id": "cl_13", "seccion": "2. Carnicería y Charcutería", "producto": "Carne picada 100% vacuno", "formato": "Bandeja 400 g", "cantidad": "1 bandeja (400 g)", "aprovechamiento": "50% + 50% congelar", "reparto": "200 g Martes comida (boloñesa) + congelar 200 g en porción individual para Sábado comida."}, {"id": "cl_14", "seccion": "2. Carnicería y Charcutería", "producto": "Filetes de pechuga de pavo", "formato": "Bandeja pequeña ~300 g (2 filetes)", "cantidad": "1 bandeja (300 g)", "aprovechamiento": "50% + 50% congelar", "reparto": "150 g Jueves comida + congelar 150 g para la semana siguiente."}, {"id": "cl_15", "seccion": "2. Carnicería y Charcutería", "producto": "Lomo de cerdo magro", "formato": "Bandeja pequeña / Al corte", "cantidad": "200 g (1-2 filetes)", "aprovechamiento": "100% (200/200 g)", "reparto": "200 g Miércoles cena."}, {"id": "cl_16", "seccion": "3. Pescadería y Congelados", "producto": "Salmón fresco en lomos", "formato": "Al corte pescadería (1 lomo 180 g)", "cantidad": "1 lomo (180 g)", "aprovechamiento": "100% (180/180 g)", "reparto": "180 g Martes cena al horno junto al boniato."}, {"id": "cl_17", "seccion": "3. Pescadería y Congelados", "producto": "Emperador / Pez espada", "formato": "Al corte pescadería (1 rodaja 200 g)", "cantidad": "1 rodaja (200 g)", "aprovechamiento": "100% (200/200 g)", "reparto": "200 g Jueves cena."}, {"id": "cl_18", "seccion": "4. Huevos y Lácteos Sin Lactosa", "producto": "Leche semidesnatada Sin Lactosa", "formato": "Brick 1 L (1.000 ml)", "cantidad": "1 brick", "aprovechamiento": "50% Mar-Vie (500 ml)", "reparto": "250 ml Mié desayuno + 250 ml Vie desayuno (los 500 ml restantes cubren Sáb merienda y Lun desayuno)."}, {"id": "cl_19", "seccion": "4. Huevos y Lácteos Sin Lactosa", "producto": "Claras de huevo líquidas", "formato": "Botella pequeña 300 ml", "cantidad": "1 botella", "aprovechamiento": "100% (300/300 ml)", "reparto": "150 ml Jueves desayuno + 150 ml Viernes cena (tortilla)."}, {"id": "cl_20", "seccion": "4. Huevos y Lácteos Sin Lactosa", "producto": "Huevos frescos talla L", "formato": "Estuche 12 uds (caducidad >3 sem.)", "cantidad": "1 docena", "aprovechamiento": "67% (8/12 uds)", "reparto": "3 huevos Mar desayuno + 2 huevos Jue desayuno + 3 huevos Vie cena (sobran 4 uds para la semana siguiente)."}, {"id": "cl_21", "seccion": "5. Panadería", "producto": "Pan integral rebanado", "formato": "Paquete 450 g", "cantidad": "1 paquete", "aprovechamiento": "53% Mar-Vie (240 g)", "reparto": "90 g Mar des. + 90 g Jue des. + 60 g Vie mer. (los 210 g restantes cubren Dom merienda y Lun merienda)."}, {"id": "cl_22", "seccion": "5. Panadería", "producto": "Pan blanco", "formato": "1 barra normal (~200 g)", "cantidad": "1 barra", "aprovechamiento": "30% + 70% congelar", "reparto": "60 g Jueves merienda + congelar 110 g en bolsa para el desayuno pre-trail del Sábado."}, {"id": "cl_23", "seccion": "6. Botes y Latas (Cero Sobras)", "producto": "Lentejas cocidas en bote", "formato": "Tarro cristal 570 g (400 g esc.)", "cantidad": "1 tarro", "aprovechamiento": "100% (400/400 g)", "reparto": "280 g Jueves comida + 120 g Viernes comida ensalada (bote 100% terminado)."}, {"id": "cl_24", "seccion": "6. Botes y Latas (Cero Sobras)", "producto": "Atún claro al natural", "formato": "Pack 3 latas (3x56 g = 168 g esc.)", "cantidad": "1 pack", "aprovechamiento": "67% (2/3 latas)", "reparto": "2 latas Viernes merienda (112 g) + 1 lata guardada para Lunes cena."}, {"id": "cl_25", "seccion": "6. Botes y Latas (Cero Sobras)", "producto": "Tomate natural triturado", "formato": "Bote / Brick 400 g", "cantidad": "1 bote", "aprovechamiento": "63% + 37% Sábado", "reparto": "100 g Mar desayuno + 150 g Mar comida (boloñesa); los 150 g restantes van directos a la pasta del Sábado."}, {"id": "cl_26", "seccion": "7. Despensa Seca (Revisar Stock)", "producto": "arroz integral, Pasta integral, Avena, Dátiles, Tortitas, Crema cacahuete, Miel, Nueces, Almendras, AOVE", "formato": "Envases despensa", "cantidad": "Según stock en casa", "aprovechamiento": "Larga duración", "reparto": "Gasto Mar-Vie: 110 g arroz integral, 100 g pasta, 145 g avena, 65 g dátiles/pasas, 56 g tortitas."}], "viernes": [{"id": "cv_4", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Plátanos", "formato": "A granel (por piezas)", "cantidad": "4 unidades", "aprovechamiento": "100% (4/4 uds)", "reparto": "Sáb desayuno (1) + Dom desayuno (1) + Lun pre-gym (1) + 1 para ruta finde."}, {"id": "cv_5", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Patatas y Boniato", "formato": "A granel (por piezas)", "cantidad": "750 g patata + 1 boniato (250 g)", "aprovechamiento": "100% exacto", "reparto": "250 g patata (Sáb cena) + 250 g boniato (Dom cena) + 250 g patata (Lun cena)."}, {"id": "cv_6", "seccion": "1. Fruta y Verdura (A Granel)", "producto": "Verduras frescas (Batch Vie)", "formato": "A granel / piezas sueltas", "cantidad": "1 brócoli (300 g), 1 pimiento rojo (150 g), 150 g verdura salteada Dom + 1 tomate natural", "aprovechamiento": "100% exacto", "reparto": "150 g brócoli (Sáb cen) + 150 g verdura (Dom com) + 150 g pimientos (Dom cen) + 150 g brócoli (Lun com) + tomate (Dom/Lun merienda)."}, {"id": "cv_7", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Arándanos frescos", "formato": "Tarrina pequeña 125 g", "cantidad": "1 tarrina (o usar sobrante Lun)", "aprovechamiento": "100% (100 g Lunes)", "reparto": "100 g Lunes desayuno post-gym."}, {"id": "cv_8", "seccion": "1. Fruta y Verdura (Envasado)", "producto": "Brotes tiernos / Ensalada", "formato": "Bolsa pequeña 80-100 g", "cantidad": "1 bolsa", "aprovechamiento": "100% (80 g Lunes)", "reparto": "80 g Lunes cena acompañando merluza y patata."}, {"id": "cv_9", "seccion": "1. Fruta y Verdura (De Despensa/Lun)", "producto": "Aguacate maduro", "formato": "Ya comprado el lunes", "cantidad": "½ unidad restante del lunes", "aprovechamiento": "100% (50 g Lunes)", "reparto": "½ aguacate (50 g) para la merienda del Lunes."}, {"id": "cv_10", "seccion": "2. Carnicería y Charcutería", "producto": "Pechuga de pollo fileteada", "formato": "Bandeja ~400 g (2 filetes)", "cantidad": "400 g exactos", "aprovechamiento": "100% (400/400 g)", "reparto": "200 g Domingo comida post-ruta + 200 g Lunes comida."}, {"id": "cv_11", "seccion": "2. Carnicería y Charcutería", "producto": "Fiambre Pechuga de Pavo (>90%)", "formato": "Pack doble 2x100 g (200 g)", "cantidad": "1 pack (200 g)", "aprovechamiento": "100% (200/200 g)", "reparto": "100 g Domingo merienda + 100 g Lunes merienda."}, {"id": "cv_12", "seccion": "2. Carnicería y Charcutería", "producto": "Carne picada 100% vacuno", "formato": "Ya comprada el lunes (congelador)", "cantidad": "200 g descongelados el viernes", "aprovechamiento": "100% (200/200 g)", "reparto": "200 g Sábado comida post-trail (con los 150 g de tomate triturado restantes del lunes)."}, {"id": "cv_13", "seccion": "3. Pescadería y Congelados", "producto": "Salmón fresco en lomos", "formato": "Al corte pescadería (1 lomo 200 g)", "cantidad": "1 lomo (200 g)", "aprovechamiento": "100% (200/200 g)", "reparto": "200 g Sábado cena al horno."}, {"id": "cv_14", "seccion": "3. Pescadería y Congelados", "producto": "Lomos de merluza sin piel", "formato": "Bolsa congelada 400 g (4 lomos)", "cantidad": "1 bolsa (4 lomos)", "aprovechamiento": "100% (4/4 lomos)", "reparto": "2 lomos Domingo cena (200 g) + 2 lomos Lunes cena (170-200 g)."}, {"id": "cv_15", "seccion": "4. Huevos y Lácteos (De Nevera)", "producto": "Leche semidesnatada Sin Lactosa", "formato": "Ya comprada el lunes (500 ml)", "cantidad": "500 ml restantes del brick", "aprovechamiento": "100% (1.000/1.000 ml)", "reparto": "250 ml Sábado merienda + 250 ml Lunes desayuno (brick terminado al 100%)."}, {"id": "cv_16", "seccion": "5. Panadería (De Nevera/Congelador)", "producto": "Pan integral y Pan blanco", "formato": "Ya comprados el lunes", "cantidad": "160 g pan integral + 110 g pan blanco", "aprovechamiento": "100% (envases vacíos)", "reparto": "110 g pan blanco (Sáb desayuno pre-trail) + 80 g pan int. (Dom mer.) + 80 g pan int. (Lun mer.)."}, {"id": "cv_17", "seccion": "6. Botes y Latas (De Despensa)", "producto": "Atún claro al natural", "formato": "Ya comprado el lunes (1 lata)", "cantidad": "1 lata restante del pack de 3", "aprovechamiento": "100% (3/3 latas)", "reparto": "1 lata (56 g) para la cena del Lunes."}, {"id": "cv_18", "seccion": "7. Despensa Seca y Suplementación", "producto": "arroz integral, Pasta integral, Avena, Miel, Pasas, Nueces, Crema cacahuete, Geles/Isotónico", "formato": "Envases despensa", "cantidad": "Revisar geles/isotónico finde", "aprovechamiento": "Larga duración", "reparto": "Gasto Sáb-Lun: 250 g arroz integral, 140 g pasta, 260 g avena, 30 g miel + geles ruta >2h30."}]}, "batch": {"lunes": {"subtitle": "TM31 (Temp. máx 100°C / Varoma, vaso 2 L | Tanda 1: 26-28 min Varoma con arroz integral remojado + Tanda 2: 21 min boloñesa/pasta) + Plancha día anterior + Lékué microondas", "steps": [{"id": "bcl_step_28", "paso": "Paso 0\nRemojo y Mise en Place", "tiempo": "30-60 min antes\n(en frío)", "instrucciones": "• Pesa 110 g arroz integral, lávalo bajo el grifo y déjalo en remojo en agua templada 30-60 min.\n• Pela y corta en dados uniformes (2,5-3 cm): 500 g patata y 200 g boniato.\n• Corta 150 g pimiento en tiras, 150 g judías verdes limpias y 150 g verdura variada Jueves.\n• Escurre y lava bien el bote de 400 g lentejas cocidas (reparte en 2 tuppers: 280 g + 120 g).", "destino": "Arroz en remojo;\nLentejas:\n280 g (Jue Com)\n120 g (Vie Com)"}, {"id": "bcl_step_29", "paso": "Paso 1\nTM31 Tanda 1\n(Carga Vapor)", "tiempo": "26-28 min\nVaroma / vel. 3\n(Sin remojo: 10' solo + 25' Varoma)", "instrucciones": "• Vaso + Cestillo: 950 g agua caliente (no pasar marca MAX 2 L con cestillo) + 110 g arroz integral escurrido en el cestillo.\n• Recipiente Varoma (base honda): 200 g boniato + 150 g judías verdes + 150 g pimiento alrededor de las paredes, dejando 4-5 ranuras centrales despejadas para que suba el vapor.\n• Bandeja Varoma (superior plana): 500 g patata en una sola capa (220 g Mié + 280 g Jue).", "destino": "Sale todo a la vez\nal finalizar\nel Paso 2"}, {"id": "bcl_step_30", "paso": "Paso 2\nTM31 Tanda 1\n(Mitad Cocción)", "tiempo": "Al min 12-13\n(faltando 15 min)", "instrucciones": "• Pausa la TM31, levanta la tapa del Varoma hacia ti (como escudo contra el vapor) y añade 150 g de verdura variada del Jueves encima del boniato/judías/pimiento.\n• Vuelve a tapar y continúa hasta completar los 26-28 min. Al acabar, vacía el vaso y reserva todo por tuppers.", "destino": "Mié Com: 110 g arroz\nMar Cen: 200 g boniato\nMié Cen: 220 g patata + 150 g judías\nJue Com: 150 g verdura\nJue Cen: 280 g patata"}, {"id": "bcl_step_31", "paso": "Paso 3\nTM31 Tanda 2\n(Sofrito Base)", "tiempo": "4 seg / vel. 5\n+\n9 min / 100°C / vel. 1", "instrucciones": "• Con el vaso vacío, echa 300 g de calabacín y cebolla + 5 g AOVE.\n• Trocea 4 seg / vel. 5. Baja restos de las paredes con la espátula.\n• Sofríe 9 min / 100°C / vel. 1 SIN cubilete (coloca el cestillo encima para evitar salpicaduras).\n• RETIRA 2/3 del sofrito (~200 g) y guárdalo en un tupper para la tortilla del Viernes noche.", "destino": "Vie Cen (Tortilla):\n200 g sofrito\n(100 g quedan en vaso)"}, {"id": "bcl_step_32", "paso": "Paso 4\nTM31 Tanda 2\n(Boloñesa + Pasta)", "tiempo": "12 min + 9-10 min\n100°C / giro izq. /\nvel. cuchara", "instrucciones": "• Sobre los 100 g de sofrito del vaso, añade 200 g carne picada 100% vacuno desmenuzada + 150 g tomate natural triturado: cocina 12 min / 100°C / giro izq. / vel. cuchara.\n• Añade 220 g de agua + 100 g pasta integral en crudo: cuece 9-10 min / 100°C / giro izq. / vel. cuchara (queda ligada en su salsa).", "destino": "Mar Com:\n100 g pasta +\n200 g carne +\n150 g tomate"}, {"id": "bcl_step_33", "paso": "Paso 5\nMontaje en Crudo\n(Sin Cocción)", "tiempo": "2 min\n(al momento)", "instrucciones": "• Pesa 100 g de brotes verdes y guárdalos en bolsa/tupper seco aparte (añadir al tupper de 120 g lentejas + 200 g pollo el viernes por la mañana para que no se ablanden).", "destino": "Vie Com:\n100 g brotes verdes"}, {"id": "bcl_step_34", "paso": "Paso 6\nDía Anterior y\nLékué al Momento", "tiempo": "Plancha: 3-4'/lado\nLékué: 3' a 750W", "instrucciones": "• Mar noche: plancha 200 g pollo (Mié Com) + 200 g lomo cerdo (Mié Cen) + sartén 150 g champiñones (Jue Cen). Para la cena: 180 g salmón + 150 g espárragos en Lékué (3' a 750W).\n• Mié noche: plancha 150 g pavo (Jue Com).\n• Jue noche: plancha 200 g pollo (Vie Com). Cena: 200 g emperador en Lékué (2,5-3' a 750W).\n• Vie noche: cuaja 3 huevos L + 150 ml claras con los 200 g de sofrito guardado.\n• AOVE: añadir en crudo al emplatar (5-10 g según menú).", "destino": "Proteína fresca\nsiempre jugosa\nsin recalentar"}], "ingredients": [{"alimento": "arroz integral", "metodo": "Batch Lunes TM31 Cestillo (Tanda 1, remojo previo 30-60 min): 26-28 min / Varoma / vel. 3 (950 g agua caliente) — o 35 min sin remojo (10' solo arroz + 25' con Varoma)", "total": ""}, {"alimento": "Pasta integral", "metodo": "Batch Lunes TM31 Vaso (Tanda 2, tras boloñesa): +220 g agua, 9-10 min / 100°C / giro izq. / vel. cuchara", "total": ""}, {"alimento": "Patata (pelada y troceada)", "metodo": "Batch Lunes TM31 Varoma Bandeja (Tanda 1): 25 min / Varoma / vel. 2", "total": ""}, {"alimento": "Boniato en bastones/rodajas", "metodo": "Batch Lunes TM31 Varoma Recipiente (Tanda 1): 25 min / Varoma / vel. 2 (base)", "total": ""}, {"alimento": "Lentejas cocidas de bote", "metodo": "Batch Lunes (sin cocción): escurrir, lavar bien y repartir en 2 tuppers", "total": ""}, {"alimento": "Carne picada 100% vacuno", "metodo": "Batch Lunes TM31 Vaso (Tanda 2): Desmenuzar y sofreír 12 min / 100°C / giro izq. / vel. cuchara", "total": ""}, {"alimento": "Pechuga de pollo fileteada", "metodo": "Plancha el día de antes (Mar noche y Jue noche): 3-4 min/lado (más jugosa)", "total": ""}, {"alimento": "Lomo de cerdo magro", "metodo": "Plancha el día de antes (Mar noche): 3 min/lado fuego medio-alto", "total": ""}, {"alimento": "Filetes de pechuga de pavo", "metodo": "Plancha el día de antes (Mié noche): 3 min/lado con especias", "total": ""}, {"alimento": "Salmón fresco (lomo)", "metodo": "Estuche Lékué microondas (Mar noche al momento): 3 min a 750W con limón/eneldo", "total": ""}, {"alimento": "Emperador / Pez espada", "metodo": "Estuche Lékué microondas (Jue noche al momento): 2,5-3 min a 750W + ajo/perejil", "total": ""}, {"alimento": "Huevos L + Claras (Tortilla)", "metodo": "Fresco al momento Viernes noche: cuajar 4-5 min con el sofrito del lunes", "total": ""}, {"alimento": "Calabacín + Cebolla", "metodo": "Batch Lunes TM31 Vaso (Tanda 2): Picar 4 seg/vel.5 y sofreír 9 min/100°C/vel.1 sin cubilete", "total": ""}, {"alimento": "Tomate natural triturado", "metodo": "Batch Lunes TM31 Vaso (Tanda 2): 12 min / 100°C / giro izq. con carne picada", "total": ""}, {"alimento": "Espárragos verdes", "metodo": "Estuche Lékué microondas (Mar noche junto al salmón): 2-3 min a 750W", "total": ""}, {"alimento": "Pimientos asados / salteados", "metodo": "Batch Lunes TM31 Varoma Recipiente (Tanda 1): 25 min / Varoma / vel. 2", "total": ""}, {"alimento": "Judías verdes", "metodo": "Batch Lunes TM31 Varoma Recipiente (Tanda 1): 25 min / Varoma / vel. 2", "total": ""}, {"alimento": "Verdura variada (Jueves)", "metodo": "Batch Lunes TM31 Varoma (Tanda 1, últimos 15 min): Varoma / vel. 2", "total": ""}, {"alimento": "Champiñones laminados", "metodo": "Sartén fuego fuerte 5 min (Mar noche al hacer plancha pollo/lomo)", "total": ""}, {"alimento": "Brotes verdes (en crudo)", "metodo": "Sin cocción: añadir al tupper de lentejas y pollo el viernes mañana", "total": ""}, {"alimento": "AOVE (Aceite Oliva Virgen Extra)", "metodo": "5 g sofrito TM31 + resto en crudo al emplatar (potencia sabor tras Lékué)", "total": ""}]}, "viernes": {"subtitle": "TM31 (Temp. máx 100°C / Varoma, vaso 2 L | Tanda 1: 26-28 min Varoma con arroz integral remojado + Tanda 2: 21 min boloñesa/pasta) + Plancha día anterior + Lékué microondas", "steps": [{"id": "bcv_step_22", "paso": "Paso 0\nRemojo y Mise en Place", "tiempo": "30-60 min antes\n(en frío)", "instrucciones": "• Pesa 250 g arroz integral, lávalo bajo el grifo y déjalo en remojo en agua templada 30-60 min.\n• Pela y corta en dados uniformes (2,5-3 cm): 500 g patata y 250 g boniato.\n• Corta 150 g pimiento en tiras y separa 300 g brócoli en ramilletes medianos.\n• Descongela en nevera (desde el jueves) 200 g carne picada vacuno del lunes.", "destino": "Arroz en remojo;\nVerduras y carne\nlistas para TM31"}, {"id": "bcv_step_23", "paso": "Paso 1\nTM31 Tanda 1\n(Carga Vapor)", "tiempo": "26-28 min\nVaroma / vel. 3\n(Sin remojo: 10' solo + 25' Varoma)", "instrucciones": "• Vaso + Cestillo: 950 g agua caliente (no pasar marca MAX 2 L) + 250 g arroz integral escurrido en el cestillo.\n• Recipiente Varoma (base honda): 250 g boniato + 150 g pimiento dejando 4-5 ranuras centrales despejadas para el vapor.\n• Bandeja Varoma (superior plana): 500 g patata en una sola capa (250 g Sáb + 250 g Lun).", "destino": "Sale todo a la vez\nal finalizar\nel Paso 2"}, {"id": "bcv_step_24", "paso": "Paso 2\nTM31 Tanda 1\n(Últimos 12 min)", "tiempo": "Al min 14-16\n(faltando 12 min)", "instrucciones": "• Pausa la TM31, levanta la tapa del Varoma hacia ti y coloca 300 g de brócoli en ramilletes encima del boniato y pimiento.\n• Vuelve a tapar y termina los 26-28 min.\n• Reparto exacto arroz integral cocido (~600 g total): ~56% (~335 g) para Domingo Comida y ~44% (~265 g) para Lunes Comida.", "destino": "Dom Com: 140 g crudo\nLun Com: 110 g crudo\nSáb Cen: 250 g pat. + 150 g bróc.\nDom Cen: 250 g bon. + 150 g pim.\nLun Com: 150 g bróc. | Lun Cen: 250 g pat."}, {"id": "bcv_step_25", "paso": "Paso 3\nTM31 Tanda 2\n(Boloñesa + Pasta)", "tiempo": "12 min + 9-10 min\n100°C / giro izq. /\nvel. cuchara", "instrucciones": "• Vacía el agua del vaso. Echa 200 g carne picada vacuno desmenuzada + 150 g tomate natural triturado + 5 g AOVE: 12 min / 100°C / giro izq. / vel. cuchara.\n• Añade 300 g de agua + 140 g pasta integral en crudo: cuece 9-10 min / 100°C / giro izq. / vel. cuchara (lista para post-trail del sábado).", "destino": "Sáb Com:\n140 g pasta +\n200 g carne +\n150 g tomate"}, {"id": "bcv_step_26", "paso": "Paso 4\nDía Anterior y\nLékué al Momento", "tiempo": "Plancha: 3-4'/lado\nLékué: 3-4' a 750W", "instrucciones": "• Sáb noche: plancha 200 g pollo + sartén 150 g verduras salteadas (Dom Com). Cena: 200 g salmón en Lékué (3-3,5' a 750W).\n• Dom noche: plancha 200 g pollo (Lun Com). Cena: 200 g merluza en Lékué (3,5-4' a 750W; +1,5' si congelada).\n• Lun noche: 170 g merluza en Lékué + 1 lata atún (56 g esc.) + 80 g brotes verdes en crudo.\n• AOVE: añadir en crudo al emplatar (5-10 g según menú).", "destino": "Proteína fresca\nsin recalentado\nni merma"}], "ingredients": [{"alimento": "Pasta integral", "metodo": "Batch Viernes TM31 Vaso (Tanda 2, tras boloñesa): +300 g agua, 9-10 min / 100°C / giro izq. / vel. cuchara", "total": ""}, {"alimento": "arroz integral", "metodo": "Batch Viernes TM31 Cestillo (Tanda 1, remojo previo 30-60 min): 26-28 min / Varoma / vel. 3 (950 g agua caliente)", "total": ""}, {"alimento": "Patata (pelada y troceada)", "metodo": "Batch Viernes TM31 Varoma Bandeja (Tanda 1): 25 min / Varoma / vel. 2", "total": ""}, {"alimento": "Boniato troceado", "metodo": "Batch Viernes TM31 Varoma Recipiente (Tanda 1): 25 min / Varoma / vel. 2 (base)", "total": ""}, {"alimento": "Carne picada 100% vacuno", "metodo": "Batch Viernes TM31 Vaso (Tanda 2): Desmenuzar y sofreír 12 min / 100°C / giro izq. / vel. cuchara", "total": ""}, {"alimento": "Pechuga de pollo fileteada", "metodo": "Plancha el día de antes (Sáb noche para Dom y Dom noche para Lun): 3-4 min/lado", "total": ""}, {"alimento": "Salmón fresco (lomo)", "metodo": "Estuche Lékué microondas (Sáb noche al momento): 3-3,5 min a 750W con limón", "total": ""}, {"alimento": "Lomos de merluza sin piel", "metodo": "Estuche Lékué microondas (Dom noche y Lun noche al momento): 3,5-4 min a 750W (+1,5' si cong.)", "total": ""}, {"alimento": "Atún claro al natural (lata)", "metodo": "Sin cocción: abrir lata el lunes cena sobre ensalada", "total": ""}, {"alimento": "Tomate natural triturado", "metodo": "Batch Viernes TM31 Vaso (Tanda 2): 12 min / 100°C / giro izq. con carne picada", "total": ""}, {"alimento": "Brócoli en ramilletes", "metodo": "Batch Viernes TM31 Varoma (Tanda 1, últimos 12 min) sobre patata/boniato", "total": ""}, {"alimento": "Verduras salteadas (Dom)", "metodo": "Sartén 6 min (Sáb noche aprovechando que haces el pollo del domingo)", "total": ""}, {"alimento": "Pimientos asados / salteados", "metodo": "Batch Viernes TM31 Varoma Recipiente (Tanda 1): 25 min / Varoma / vel. 2", "total": ""}, {"alimento": "Brotes verdes (en crudo)", "metodo": "Sin cocción: guarnición fresca para la cena del Lunes", "total": ""}, {"alimento": "AOVE (Aceite Oliva Virgen Extra)", "metodo": "5 g sofrito TM31 + resto en crudo al emplatar (realza el pescado en Lékué)", "total": ""}]}}, "cardio": [{"day": "Lunes", "horario": "10:30-14:30 y 15:50-18:30", "franja": "DESCANSO (Solo paseo suave)", "modalidad": "Recuperación activa / Movilidad 15 min", "volumen": "0 min", "zona": "Zona 0-1"}, {"day": "Martes", "horario": "08:00-13:40", "franja": "Tarde (18:30 - 19:45)", "modalidad": "Bici Carretera o Rodillo Indoor", "volumen": "60 - 75 min", "zona": "Zona 2 Pura (65-75% FCmáx)"}, {"day": "Miércoles", "horario": "08:00-14:30", "franja": "Tarde (18:45 - 19:40)", "modalidad": "Trail Running suave o Rodillo Z1-Z2", "volumen": "45 - 55 min", "zona": "Zona 1 - Zona 2 baja (60-72% FCmáx)"}, {"day": "Jueves", "horario": "08:00-12:45 (Tarde libre)", "franja": "Mediodía / Mañana (13:00 - 14:15)", "modalidad": "Trail Running CALIDAD (Series subida / Umbral)", "volumen": "60 - 70 min", "zona": "Zona 4 / Umbral (85-92% FCmáx)"}, {"day": "Viernes", "horario": "08:00-12:45 (Tarde libre)", "franja": "DESCANSO CARDIO (Recuperación)", "modalidad": "Descanso completo de resistencia", "volumen": "0 min", "zona": "Descanso"}, {"day": "Sábado", "horario": "Día Libre (Fin de semana)", "franja": "Mañana (08:30 - 12:00)", "modalidad": "Trail Running Montaña (Tirada Larga)", "volumen": "2h30 - 4h30 (+1.000 a +2.400m)", "zona": "Zona 2 Aeróbica (Subidas Z3 controlada)"}, {"day": "Domingo", "horario": "Día Libre (Fin de semana)", "franja": "Mañana (08:30 - 12:30)", "modalidad": "Cross-Training: Bici Carretera o Skimo", "volumen": "2h30 - 4h00 (Volumen aeróbico)", "zona": "Zona 2 - Zona 3 baja (68-78% FCmáx)"}]};
 
-const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-const SHORT_DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
-
-// Plan start date: Monday 14/12/2026 (Sem 1)
-const PLAN_START = new Date(2026, 11, 14, 0, 0, 0);
-
-function getTodayInfo() {
-  const now = new Date();
-  const jsDay = now.getDay(); // 0=Sun..6=Sat
-  const dayIdx = jsDay === 0 ? 6 : jsDay - 1;
-  const dayName = DAYS[dayIdx];
-
-  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const diffDays = Math.floor((todayMidnight - PLAN_START) / (1000 * 60 * 60 * 24));
-  let weekNum = Math.floor(diffDays / 7) + 1;
-  if (weekNum < 1) weekNum = 1;
-  if (weekNum > 28) weekNum = 28;
-
-  return { dayName, weekNum };
-}
-
-const initInfo = getTodayInfo();
+const STORAGE_KEY = "trail_ultra_69km_v17_state";
 let state = {
   tab: "gym",
-  selectedDay: initInfo.dayName,
-  selectedWeek: initInfo.weekNum,
-  shopFilter: (initInfo.dayName === "Viernes" || initInfo.dayName === "Sábado" || initInfo.dayName === "Domingo")
-    ? "Viernes (Cubre Sab-Lun)"
-    : "Lunes (Cubre Mar-Vie)"
+  gymDay: "Lunes",
+  menuDay: "Lunes",
+  compraDay: "lunes",
+  batchDay: "lunes",
+  setsDone: {},      // { "lunes_5": [true, false, ...] }
+  compraDone: {},    // { "cl_4": true }
+  batchDone: {}      // { "bcl_step_28": true }
 };
 
-function getCheckedMap(key) {
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (saved && typeof saved === "object") {
+    state = Object.assign(state, saved);
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+// --- Cronómetro de descanso ---
+let timerInterval = null;
+let timerTotal = 90;
+let timerLeft = 90;
+let timerPaused = false;
+
+function playDoneBeep() {
   try {
-    return JSON.parse(localStorage.getItem(key) || "{}");
-  } catch (e) {
-    return {};
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.value = 0.12;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(() => { osc.frequency.value = 1175; }, 140);
+    setTimeout(() => { osc.stop(); ctx.close(); }, 320);
+  } catch (e) {}
+  if (navigator.vibrate) {
+    try { navigator.vibrate([120, 80, 180]); } catch (e) {}
   }
 }
 
-function toggleCheck(storageKey, itemId) {
-  const map = getCheckedMap(storageKey);
-  map[itemId] = !map[itemId];
-  localStorage.setItem(storageKey, JSON.stringify(map));
-  render();
-}
-
-function resetChecklist(storageKey, prefixIds) {
-  const map = getCheckedMap(storageKey);
-  prefixIds.forEach(id => delete map[id]);
-  localStorage.setItem(storageKey, JSON.stringify(map));
-  render();
-}
-
-function jumpToToday() {
-  const info = getTodayInfo();
-  state.selectedDay = info.dayName;
-  state.selectedWeek = info.weekNum;
-  render();
-}
-
-function switchTab(tab) {
-  state.tab = tab;
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === tab);
-  });
-  render();
-}
-
-function selectDay(day) {
-  state.selectedDay = day;
-  render();
-}
-
-function changeWeek(delta) {
-  let next = state.selectedWeek + delta;
-  if (next < 1) next = 1;
-  if (next > 28) next = 28;
-  state.selectedWeek = next;
-  render();
-}
-
-function setShopFilter(val) {
-  state.shopFilter = val;
-  render();
-}
-
-function renderDayStrip(visible) {
-  const strip = document.getElementById("dayStrip");
-  if (!visible) {
-    strip.style.display = "none";
-    return;
+function updateTimerUI() {
+  const box = document.getElementById("rest-timer");
+  const clock = document.getElementById("timer-clock");
+  const bar = document.getElementById("timer-bar");
+  const pauseBtn = document.getElementById("t-pause");
+  clock.textContent = fmtTime(timerLeft);
+  const pct = timerTotal > 0 ? Math.max(0, Math.min(100, (timerLeft / timerTotal) * 100)) : 0;
+  bar.style.width = pct + "%";
+  pauseBtn.textContent = timerPaused ? "Seguir" : "Pausar";
+  if (timerLeft <= 0) {
+    box.classList.add("finished");
+  } else {
+    box.classList.remove("finished");
   }
-  strip.style.display = "flex";
-  strip.innerHTML = DAYS.map((d, idx) => `
-    <button class="day-pill ${state.selectedDay === d ? 'active' : ''}" onclick="selectDay('${d}')">
-      ${SHORT_DAYS[idx]}
-    </button>
-  `).join("");
 }
 
-function renderGym() {
-  document.getElementById("headerKicker").textContent = `GIMNASIO · ${state.selectedDay.toUpperCase()}`;
-  document.getElementById("headerTitle").textContent = "Entrenamiento de Fuerza";
-  document.getElementById("btnToday").style.display = "inline-block";
-  renderDayStrip(true);
-
-  const items = APP_DATA.gym.filter(x => x.Dia === state.selectedDay);
-  const doneMap = getCheckedMap("ultra69k_gym_done_" + state.selectedDay);
-
-  if (!items.length) {
-    return `<div class="hero-card"><div class="hero-heading">Sin sesión de gimnasio</div><div class="hero-sub">No hay ejercicios programados para este día.</div></div>`;
-  }
-
-  const head = items[0];
-  let html = `
-    <div class="hero-card">
-      <span class="hero-badge">${state.selectedDay}</span>
-      <div class="hero-heading">${head.Enfoque_Sesion}</div>
-      <div class="hero-sub">${head.Volumen_Dia}</div>
-    </div>
-  `;
-
-  let currentBlock = "";
-  items.forEach(item => {
-    if (item.Bloque && item.Bloque !== currentBlock) {
-      currentBlock = item.Bloque;
-      html += `<div class="block-header">${currentBlock}</div>`;
+function startRestTimer(seconds, label) {
+  if (timerInterval) clearInterval(timerInterval);
+  timerTotal = Math.max(15, seconds || 90);
+  timerLeft = timerTotal;
+  timerPaused = false;
+  document.getElementById("timer-ex-label").textContent = "Descanso · " + label;
+  const box = document.getElementById("rest-timer");
+  box.classList.add("visible");
+  box.classList.remove("finished");
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (timerPaused) return;
+    timerLeft -= 1;
+    if (timerLeft <= 0) {
+      timerLeft = 0;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+      playDoneBeep();
+      document.getElementById("timer-ex-label").textContent = "¡Listo! Siguiente serie · " + label;
+    } else {
+      updateTimerUI();
     }
-    const isDone = !!doneMap[item.ID_Ejercicio];
-    html += `
-      <div class="item-card ${isDone ? 'done' : ''}" onclick="toggleCheck('ultra69k_gym_done_${state.selectedDay}', '${item.ID_Ejercicio}')">
-        <div class="check-circle">${isDone ? '✓' : ''}</div>
-        <div class="item-body">
-          <div class="item-title">${item.Ejercicio}</div>
-          <div class="item-meta">${item.Series_Reps_Descanso}</div>
-        </div>
-      </div>
-    `;
-  });
-
-  return html;
+  }, 1000);
 }
 
-function renderCardio() {
-  const weekTag = `Sem ${state.selectedWeek}`;
-  document.getElementById("headerKicker").textContent = `TRAIL & CARDIO · ${weekTag.toUpperCase()}`;
-  document.getElementById("headerTitle").textContent = `Cardio · ${state.selectedDay}`;
-  document.getElementById("btnToday").style.display = "inline-block";
-  renderDayStrip(true);
+document.getElementById("t-minus").addEventListener("click", (e) => {
+  e.preventDefault();
+  timerLeft = Math.max(0, timerLeft - 15);
+  updateTimerUI();
+});
+document.getElementById("t-plus").addEventListener("click", (e) => {
+  e.preventDefault();
+  timerLeft += 15;
+  if (timerLeft > timerTotal) timerTotal = timerLeft;
+  updateTimerUI();
+});
+document.getElementById("t-pause").addEventListener("click", (e) => {
+  e.preventDefault();
+  timerPaused = !timerPaused;
+  updateTimerUI();
+});
+document.getElementById("t-close").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("rest-timer").classList.remove("visible");
+});
 
-  const weekRows = APP_DATA.cardio.filter(x => x.Semana === weekTag);
-  const todayRow = weekRows.find(x => x.Dia === state.selectedDay) || weekRows[0];
-
-  if (!todayRow) {
-    return `<div class="hero-card"><div class="hero-heading">Sin datos de cardio</div></div>`;
-  }
-
-  const doneMap = getCheckedMap("ultra69k_cardio_done");
-  const isDone = !!doneMap[todayRow.ID_Cardio];
-  const parts = todayRow.Detalle_Sesion.split("|").map(s => s.trim());
-
-  let html = `
-    <div class="week-nav">
-      <button class="nav-arrow" onclick="changeWeek(-1)">‹</button>
-      <div class="week-label">
-        <strong>${todayRow.Semana} · ${todayRow.Fase}</strong>
-        <span>${todayRow.Fechas_Semana}</span>
-      </div>
-      <button class="nav-arrow" onclick="changeWeek(1)">›</button>
-    </div>
-
-    <div class="hero-card">
-      <span class="hero-badge blue">${todayRow.Enfoque_Semana}</span>
-      <div class="hero-heading">Volumen semanal: ${todayRow.Volumen_Semanal}</div>
-      <div class="hero-sub">Sesión correspondiente al ${todayRow.Dia} de la ${todayRow.Semana}.</div>
-    </div>
-
-    <div class="item-card ${isDone ? 'done' : ''}" onclick="toggleCheck('ultra69k_cardio_done', '${todayRow.ID_Cardio}')">
-      <div class="check-circle">${isDone ? '✓' : ''}</div>
-      <div class="item-body">
-        <div class="item-title">${parts[0]}</div>
-        ${parts[1] ? `<div class="item-meta" style="margin-top:6px;">${parts[1]}</div>` : ''}
-        <div class="tag-row">
-          <span class="mini-tag">${todayRow.ID_Cardio}</span>
-          <span class="mini-tag">${isDone ? 'Completada' : 'Tocar para marcar hecha'}</span>
-        </div>
-      </div>
-    </div>
-  `;
-
-  return html;
-}
-
-function renderCompra() {
-  document.getElementById("headerKicker").textContent = "SUPERMERCADO · CHECKLIST";
-  document.getElementById("headerTitle").textContent = "Lista de la Compra";
-  document.getElementById("btnToday").style.display = "none";
-  renderDayStrip(false);
-
-  const items = APP_DATA.compra.filter(x => x.Dia_Compra === state.shopFilter);
-  const doneMap = getCheckedMap("ultra69k_shop_done");
-  const doneCount = items.filter(x => doneMap[x.ID_Compra]).length;
-
-  let html = `
-    <div class="segment-control">
-      <button class="segment-btn ${state.shopFilter.startsWith('Lunes') ? 'active' : ''}" onclick="setShopFilter('Lunes (Cubre Mar-Vie)')">
-        Lunes (Mar–Vie)
-      </button>
-      <button class="segment-btn ${state.shopFilter.startsWith('Viernes') ? 'active' : ''}" onclick="setShopFilter('Viernes (Cubre Sab-Lun)')">
-        Viernes (Sáb–Lun)
-      </button>
-    </div>
-    <div class="shop-toolbar">
-      <span>Completados: <strong>${doneCount} / ${items.length}</strong></span>
-      <button class="reset-link" onclick='resetChecklist("ultra69k_shop_done", ${JSON.stringify(items.map(i => i.ID_Compra))})'>Desmarcar todo</button>
-    </div>
-  `;
-
-  let currentSec = "";
-  items.forEach(item => {
-    if (item.Seccion !== currentSec) {
-      currentSec = item.Seccion;
-      html += `<div class="block-header">${currentSec}</div>`;
-    }
-    const isDone = !!doneMap[item.ID_Compra];
-    html += `
-      <div class="item-card ${isDone ? 'done' : ''}" onclick="toggleCheck('ultra69k_shop_done', '${item.ID_Compra}')">
-        <div class="check-circle">${isDone ? '✓' : ''}</div>
-        <div class="item-body">
-          <div class="item-title">${item.Producto} · <span style="color:var(--accent);">${item.Cantidad}</span></div>
-          <div class="item-meta">${item.Formato_Envase}</div>
-          <div class="tag-row">
-            <span class="mini-tag">${item.Reparto_Exacto}</span>
-          </div>
-        </div>
-      </div>
-    `;
+// --- Tabs navigation ---
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    state.tab = btn.dataset.tab;
+    saveState();
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
+});
 
-  return html;
-}
-
-function renderMenu() {
-  document.getElementById("headerKicker").textContent = `NUTRICIÓN · ${state.selectedDay.toUpperCase()}`;
-  document.getElementById("headerTitle").textContent = "Menú del Día";
-  document.getElementById("btnToday").style.display = "inline-block";
-  renderDayStrip(true);
-
-  const m = APP_DATA.menu.find(x => x.Dia === state.selectedDay);
-  if (!m) {
-    return `<div class="hero-card"><div class="hero-heading">Sin menú para este día</div></div>`;
-  }
-
-  const meals = [
-    { label: "Comida 1 · Pre-Gym / Desayuno", text: m.Comida_1_PreGym_Finde },
-    { label: "Comida 2 · Post-Gym / Media Mañana", text: m.Comida_2_PostGym_Intra },
-    { label: "Comida 3 · Almuerzo", text: m.Comida_3_Almuerzo },
-    { label: "Comida 4 · Merienda / Pre-Cardio", text: m.Comida_4_Merienda_PreCardio },
-    { label: "Comida 5 · Cena", text: m.Comida_5_Cena }
-  ];
-
-  let html = `
-    <div class="hero-card">
-      <span class="hero-badge green">${m.Tipo_Carga}</span>
-      <div class="hero-heading">Objetivo Nutricional · ${m.Dia}</div>
-      <div class="macro-grid">
-        <div class="macro-box"><div class="macro-val">${m.Kcal_Objetivo}</div><div class="macro-lbl">Kcal</div></div>
-        <div class="macro-box"><div class="macro-val">${m.Proteina_g}g</div><div class="macro-lbl">Prot</div></div>
-        <div class="macro-box"><div class="macro-val">${m.Carbohidratos_g}g</div><div class="macro-lbl">Carb</div></div>
-        <div class="macro-box"><div class="macro-val">${m.Grasas_g}g</div><div class="macro-lbl">Grasa</div></div>
-      </div>
-    </div>
-  `;
-
-  meals.forEach(meal => {
-    if (meal.text) {
-      html += `
-        <div class="meal-card">
-          <div class="meal-time">${meal.label}</div>
-          <div class="meal-text">${meal.text}</div>
-        </div>
-      `;
-    }
-  });
-
-  return html;
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
 
 function render() {
-  const container = document.getElementById("mainContent");
-  if (state.tab === "gym") container.innerHTML = renderGym();
-  else if (state.tab === "cardio") container.innerHTML = renderCardio();
-  else if (state.tab === "compra") container.innerHTML = renderCompra();
-  else if (state.tab === "menu") container.innerHTML = renderMenu();
-  window.scrollTo({ top: 0, behavior: "instant" });
+  const main = document.getElementById("app-main");
+  if (state.tab === "gym") renderGym(main);
+  else if (state.tab === "menu") renderMenu(main);
+  else if (state.tab === "compra") renderCompra(main);
+  else if (state.tab === "batch") renderBatch(main);
+  else if (state.tab === "cardio") renderCardio(main);
 }
 
+// --- GIMNASIO (Serie a serie sin saltar scroll) ---
+function renderGym(container) {
+  const days = Object.keys(APP_DATA.gym);
+  const dData = APP_DATA.gym[state.gymDay];
+  let html = `<div class="sub-nav">` + days.map(d =>
+    `<button type="button" class="pill-btn ${d === state.gymDay ? 'active' : ''}" data-gymday="${d}">${d}</button>`
+  ).join("") + `</div>`;
+
+  html += `<div class="section-banner">
+    <div><h2>${state.gymDay} — ${escapeHtml(dData.enfoque)}</h2><p>${escapeHtml(dData.volumen)}</p></div>
+    <button type="button" class="reset-btn" id="reset-gym-day">Reiniciar día</button>
+  </div>`;
+
+  dData.exercises.forEach(ex => {
+    const arr = Array.isArray(state.setsDone[ex.id]) && state.setsDone[ex.id].length === ex.sets
+      ? state.setsDone[ex.id]
+      : new Array(ex.sets).fill(false);
+    const doneCount = arr.filter(Boolean).length;
+    const isCompleted = doneCount === ex.sets;
+
+    html += `<div class="ex-card ${isCompleted ? 'completed' : ''}" id="card-${ex.id}">
+      <div class="ex-header">
+        <div>
+          <div class="ex-bloque">${escapeHtml(ex.bloque)}</div>
+          <div class="ex-name">${escapeHtml(ex.name)}</div>
+          <div class="ex-details">${escapeHtml(ex.details)}</div>
+        </div>
+        <div class="ex-progress" id="prog-${ex.id}">${doneCount}/${ex.sets} series</div>
+      </div>
+      <div class="sets-row">`;
+    for (let i = 0; i < ex.sets; i++) {
+      html += `<button type="button" class="set-btn ${arr[i] ? 'done' : ''}" data-exid="${ex.id}" data-setidx="${i}" data-sets="${ex.sets}" data-rest="${ex.restSec}" data-name="${escapeHtml(ex.name)}">S${i+1}</button>`;
+    }
+    html += `<span class="rest-chip">⏱ ${fmtTime(ex.restSec)}</span></div></div>`;
+  });
+
+  container.innerHTML = html;
+
+  container.querySelectorAll("[data-gymday]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.gymDay = btn.dataset.gymday;
+      saveState();
+      renderGym(container);
+    });
+  });
+
+  document.getElementById("reset-gym-day").addEventListener("click", (e) => {
+    e.preventDefault();
+    dData.exercises.forEach(ex => { delete state.setsDone[ex.id]; });
+    saveState();
+    renderGym(container);
+  });
+
+  // Actualización DIRECTA del DOM al pulsar cada serie -> cero salto de scroll
+  container.querySelectorAll(".set-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const exId = btn.dataset.exid;
+      const idx = parseInt(btn.dataset.setidx, 10);
+      const totalSets = parseInt(btn.dataset.sets, 10);
+      const restSec = parseInt(btn.dataset.rest, 10);
+      const exName = btn.dataset.name;
+
+      if (!Array.isArray(state.setsDone[exId]) || state.setsDone[exId].length !== totalSets) {
+        state.setsDone[exId] = new Array(totalSets).fill(false);
+      }
+      const nextVal = !state.setsDone[exId][idx];
+      state.setsDone[exId][idx] = nextVal;
+      saveState();
+
+      // Update button and card in place (NO re-render, NO scroll jump)
+      btn.classList.toggle("done", nextVal);
+      const doneCount = state.setsDone[exId].filter(Boolean).length;
+      const prog = document.getElementById("prog-" + exId);
+      if (prog) prog.textContent = `${doneCount}/${totalSets} series`;
+      const card = document.getElementById("card-" + exId);
+      if (card) card.classList.toggle("completed", doneCount === totalSets);
+
+      if (nextVal) {
+        startRestTimer(restSec, `${exName} (S${idx+1})`);
+      }
+    });
+  });
+}
+
+// --- MENÚ SEMANAL ---
+function renderMenu(container) {
+  const days = Object.keys(APP_DATA.menu);
+  const d = APP_DATA.menu[state.menuDay];
+  let html = `<div class="sub-nav">` + days.map(day =>
+    `<button type="button" class="pill-btn ${day === state.menuDay ? 'active' : ''}" data-menuday="${day}">${day}</button>`
+  ).join("") + `</div>`;
+
+  html += `<div class="section-banner"><div><h2>${state.menuDay}</h2><p>${escapeHtml(d.carga)}</p></div></div>`;
+  html += `<div class="macro-grid">
+    <div class="macro-box"><div class="macro-val">${escapeHtml(d.kcal)}</div><div class="macro-lbl">kcal</div></div>
+    <div class="macro-box"><div class="macro-val">${escapeHtml(d.prot)}</div><div class="macro-lbl">Proteína</div></div>
+    <div class="macro-box"><div class="macro-val">${escapeHtml(d.hc)}</div><div class="macro-lbl">HC</div></div>
+    <div class="macro-box"><div class="macro-val">${escapeHtml(d.grasa)}</div><div class="macro-lbl">Grasas</div></div>
+  </div>`;
+
+  d.meals.forEach(m => {
+    html += `<div class="meal-card"><div class="meal-label">${escapeHtml(m.label)}</div><div class="meal-text">${escapeHtml(m.text)}</div></div>`;
+  });
+
+  container.innerHTML = html;
+  container.querySelectorAll("[data-menuday]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.menuDay = btn.dataset.menuday;
+      saveState();
+      renderMenu(container);
+    });
+  });
+}
+
+// --- COMPRA (Sin saltar scroll al tachar) ---
+function renderCompra(container) {
+  const key = state.compraDay;
+  const items = APP_DATA.compra[key];
+  let html = `<div class="sub-nav">
+    <button type="button" class="pill-btn ${key === 'lunes' ? 'active' : ''}" data-cday="lunes">Lunes (Mar–Vie)</button>
+    <button type="button" class="pill-btn ${key === 'viernes' ? 'active' : ''}" data-cday="viernes">Viernes (Sáb–Lun)</button>
+  </div>`;
+
+  html += `<div class="section-banner">
+    <div><h2>Lista de la Compra — ${key === 'lunes' ? 'Lunes (Mar–Vie)' : 'Viernes (Sáb–Lun)'}</h2><p>Pulsa cada producto para tacharlo sin perder la posición.</p></div>
+    <button type="button" class="reset-btn" id="reset-compra">Desmarcar todo</button>
+  </div>`;
+
+  let lastSec = "";
+  items.forEach(it => {
+    if (it.seccion !== lastSec) {
+      lastSec = it.seccion;
+      html += `<div class="sec-title">${escapeHtml(lastSec)}</div>`;
+    }
+    const done = !!state.compraDone[it.id];
+    html += `<button type="button" class="check-item ${done ? 'done' : ''}" data-cid="${it.id}">
+      <div class="cb-box">${done ? '✓' : ''}</div>
+      <div>
+        <div class="item-title">${escapeHtml(it.producto)} — <span style="color:var(--accent)">${escapeHtml(it.cantidad)}</span></div>
+        <div class="item-sub">${escapeHtml(it.formato)} · ${escapeHtml(it.reparto)}</div>
+      </div>
+    </button>`;
+  });
+
+  container.innerHTML = html;
+
+  container.querySelectorAll("[data-cday]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.compraDay = btn.dataset.cday;
+      saveState();
+      renderCompra(container);
+    });
+  });
+
+  document.getElementById("reset-compra").addEventListener("click", (e) => {
+    e.preventDefault();
+    items.forEach(it => { delete state.compraDone[it.id]; });
+    saveState();
+    renderCompra(container);
+  });
+
+  // Actualización DIRECTA del DOM -> cero salto de scroll
+  container.querySelectorAll("[data-cid]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.dataset.cid;
+      const nextVal = !state.compraDone[id];
+      state.compraDone[id] = nextVal;
+      saveState();
+      btn.classList.toggle("done", nextVal);
+      const box = btn.querySelector(".cb-box");
+      if (box) box.textContent = nextVal ? "✓" : "";
+    });
+  });
+}
+
+// --- BATCH COOKING (Nueva pestaña pautada) ---
+function renderBatch(container) {
+  const key = state.batchDay;
+  const b = APP_DATA.batch[key];
+  let html = `<div class="sub-nav">
+    <button type="button" class="pill-btn ${key === 'lunes' ? 'active' : ''}" data-bday="lunes">Lunes (Mar–Vie)</button>
+    <button type="button" class="pill-btn ${key === 'viernes' ? 'active' : ''}" data-bday="viernes">Viernes (Sáb–Lun)</button>
+  </div>`;
+
+  html += `<div class="section-banner">
+    <div><h2>Batch Cooking — ${key === 'lunes' ? 'Lunes (Mar–Vie)' : 'Viernes (Sáb–Lun)'}</h2><p>${escapeHtml(b.subtitle)}</p></div>
+    <button type="button" class="reset-btn" id="reset-batch">Reiniciar pasos</button>
+  </div>`;
+
+  html += `<div class="sec-title">Protocolo Paso a Paso (TM31 + Plancha + Lékué)</div>`;
+  b.steps.forEach(st => {
+    const done = !!state.batchDone[st.id];
+    html += `<button type="button" class="check-item ${done ? 'done' : ''}" data-bid="${st.id}">
+      <div class="cb-box">${done ? '✓' : ''}</div>
+      <div style="width:100%">
+        <div><span class="step-badge">${escapeHtml(st.paso.replace(/\n/g, " · "))}</span><span class="step-time">${escapeHtml(st.tiempo.replace(/\n/g, " · "))}</span></div>
+        <div class="item-sub" style="margin-top:4px">${escapeHtml(st.instrucciones)}</div>
+        ${st.destino ? `<div class="step-dest">📦 Destino: ${escapeHtml(st.destino)}</div>` : ""}
+      </div>
+    </button>`;
+  });
+
+  html += `<div class="sec-title">Resumen de Ingredientes y Total (en crudo)</div>`;
+  html += `<table class="mini-tbl"><thead><tr><th>Alimento</th><th>Método</th><th>Total</th></tr></thead><tbody>`;
+  b.ingredients.forEach(ing => {
+    html += `<tr><td><strong>${escapeHtml(ing.alimento)}</strong></td><td>${escapeHtml(ing.metodo)}</td><td style="white-space:nowrap;color:var(--accent);font-weight:700">${escapeHtml(ing.total)}</td></tr>`;
+  });
+  html += `</tbody></table>`;
+
+  container.innerHTML = html;
+
+  container.querySelectorAll("[data-bday]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.batchDay = btn.dataset.bday;
+      saveState();
+      renderBatch(container);
+    });
+  });
+
+  document.getElementById("reset-batch").addEventListener("click", (e) => {
+    e.preventDefault();
+    b.steps.forEach(st => { delete state.batchDone[st.id]; });
+    saveState();
+    renderBatch(container);
+  });
+
+  container.querySelectorAll("[data-bid]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.dataset.bid;
+      const nextVal = !state.batchDone[id];
+      state.batchDone[id] = nextVal;
+      saveState();
+      btn.classList.toggle("done", nextVal);
+      const box = btn.querySelector(".cb-box");
+      if (box) box.textContent = nextVal ? "✓" : "";
+    });
+  });
+}
+
+// --- CARDIO ---
+function renderCardio(container) {
+  let html = `<div class="section-banner"><div><h2>Estructura Semanal de Cardio</h2><p>Trail Ultra 69 km +3.300 m · Carrera objetivo: 24 Abril 2027</p></div></div>`;
+  APP_DATA.cardio.forEach(c => {
+    html += `<div class="meal-card">
+      <div class="meal-label">${escapeHtml(c.day)} · ${escapeHtml(c.franja)}</div>
+      <div class="item-title">${escapeHtml(c.modalidad)}</div>
+      <div class="item-sub">Volumen: ${escapeHtml(c.volumen)} · Zona: ${escapeHtml(c.zona)}<br>Horario laboral: ${escapeHtml(c.horario)}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+// Init active tab
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
 render();
 </script>
 </body>
